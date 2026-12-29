@@ -3,6 +3,11 @@
     "description": "[DD] RPG Suite",
     "type": "xenforo-addon",
     "license": "proprietary",
+    "keywords": [
+        "tabletop",
+        "campaign",
+        "gamemaster"
+    ],
     "homepage": "https://forum.dice-dragons.de",
     "authors": [
         {
