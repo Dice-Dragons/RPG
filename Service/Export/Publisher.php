@@ -134,6 +134,7 @@ class Publisher extends AbstractService
 			'description' => (string)$publisher->description,
 			'logo_url' => $withImages ? (string)($publisher->logo_url ?: '') : '',
 			'url' => (string)($publisher->url ?: ''),
+			'country_code' => strtoupper(trim((string)($publisher->country_code ?: ''))),
 			'active' => (bool)$publisher->active,
 			'display_order' => (int)$publisher->display_order,
 		];
@@ -147,6 +148,7 @@ class Publisher extends AbstractService
 			'description' => (string)($publisher['description'] ?? ''),
 			'logo_url' => $withImages ? (string)($publisher['logo_url'] ?? '') : '',
 			'url' => (string)($publisher['url'] ?? ''),
+			'country_code' => strtoupper(trim((string)($publisher['country_code'] ?? ''))),
 			'active' => !empty($publisher['active']),
 			'display_order' => (int)($publisher['display_order'] ?? 1),
 		];

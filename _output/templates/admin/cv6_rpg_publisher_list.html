@@ -1,4 +1,5 @@
 <xf:title>{{ phrase('cv6_rpg_publisher') }}</xf:title>
+<xf:css src="cv6_rpg_admin.less" />
 
 <xf:pageaction>
 	<div class="buttonGroup">
@@ -44,6 +45,7 @@
 								</xf:checkbox>
 							</xf:cell>
 							<xf:cell>{{ phrase('title') }}</xf:cell>
+							<xf:cell class="dataList-cell--min">{{ phrase('cv6_rpg_publisher_country') }}</xf:cell>
 						</xf:datarow>
 					</thead>
 				</xf:if>
@@ -55,9 +57,30 @@
 						</xf:if>
 						<xf:main href="{{ link('rpg/publisher/edit', $publisher) }}">
 							<xf:label>{$publisher.title}</xf:label>
-							<xf:hint>{$publisher.url}</xf:hint>
 						</xf:main>
+						<xf:cell class="dataList-cell--min">
+							<xf:if is="$publisher.country_name">
+								<span class="label label--subtle">{$publisher.country_name}</span>
+							</xf:if>
+						</xf:cell>
 						<xf:if is="!$exportView">
+							<xf:cell class="dataList-cell--min dataList-cell--iconic">
+								<xf:if is="$publisher.logo_url">
+									<span class="cv6-rpg-logoStatus cv6-rpg-logoStatus--ok"
+										data-xf-init="tooltip"
+										title="{{ phrase('cv6_rpg_publisher_logo_uploaded')|for_attr }}"
+										aria-label="{{ phrase('cv6_rpg_publisher_logo_uploaded')|for_attr }}">
+										<xf:fa icon="fa-image" />
+									</span>
+								<xf:else />
+									<span class="cv6-rpg-logoStatus cv6-rpg-logoStatus--missing"
+										data-xf-init="tooltip"
+										title="{{ phrase('cv6_rpg_publisher_logo_missing')|for_attr }}"
+										aria-label="{{ phrase('cv6_rpg_publisher_logo_missing')|for_attr }}">
+										<xf:fa icon="fa-ban" />
+									</span>
+								</xf:if>
+							</xf:cell>
 							<xf:toggle name="active[{$publisher.publisher_id}]" selected="$publisher.active" class="dataList-cell--separated"
 								submit="true" tooltip="{{ phrase('enable_disable_x', {'title': $publisher.title}) }}" />
 							<xf:delete href="{{ link('rpg/publisher/delete', $publisher) }}" />
@@ -65,7 +88,7 @@
 					</xf:datarow>
 				<xf:else />
 					<xf:datarow rowclass="dataList-row--noHover dataList-row--note">
-						<xf:cell colspan="{{ $exportView ? 2 : 3 }}" class="dataList-cell--noSearch">
+						<xf:cell colspan="{{ $exportView ? 3 : 5 }}" class="dataList-cell--noSearch">
 							{{ phrase('cv6_rpg_no_publishers_have_been_added_yet') }}
 							<a href="{{ link('rpg/publisher/add') }}">{{ phrase('cv6_rpg_create_your_first') }}</a>
 						</xf:cell>

@@ -47,8 +47,12 @@ class PublisherController extends AbstractController
 
 	public function publisherAddEdit(Publisher $publisher): AbstractReply
 	{
+		/** @var \cv6\RPG\Data\Country $countryData */
+		$countryData = $this->data('cv6\RPG:Country');
+
 		return $this->view('cv6\RPG:Publisher\Edit', 'cv6_rpg_publisher_edit', [
 			'publisher' => $publisher,
+			'countries' => $countryData->getCountryOptions(),
 		]);
 	}
 
@@ -71,6 +75,7 @@ class PublisherController extends AbstractController
 			'title' => 'str',
 			'url_slug' => 'str',
 			'url' => 'str',
+			'country_code' => 'str',
 			'active' => 'uint',
 			'display_order' => 'uint',
 			'logo_url' => 'str',

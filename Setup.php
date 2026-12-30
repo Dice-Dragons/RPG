@@ -71,6 +71,46 @@ class Setup extends AbstractSetup
 			$table->addColumn('cv6_character_id', 'int')->setDefault(0)->after('user_id');
 			$table->addKey('cv6_character_id');
 		});
+
+		$this->addColumnIfMissing('xf_cv6_publisher', 'country_code', function (Alter $table): void
+		{
+			$table->addColumn('country_code', 'varchar', 2)->setDefault('')->after('url');
+		});
+	}
+
+	public function installStep3(): void
+	{
+		$this->applyDefaultPublisherPermissions();
+	}
+
+	public function upgrade1000034Step1(): void
+	{
+		$this->addColumnIfMissing('xf_cv6_publisher', 'country_code', function (Alter $table): void
+		{
+			$table->addColumn('country_code', 'varchar', 2)->setDefault('')->after('url');
+		});
+	}
+
+	public function upgrade1000034Step2(): void
+	{
+		$this->applyDefaultPublisherPermissions();
+	}
+
+	/**
+	 * Grants default publisher permissions to the Administrative group and migrates legacy CharEdit admin permissions.
+	 */
+	protected function applyDefaultPublisherPermissions(): void
+	{
+		$this->db()->query("
+			INSERT IGNORE INTO xf_permission_entry
+				(user_group_id, user_id, permission_group_id, permission_id, permission_value, permission_value_int)
+			VALUES
+				(3, 0, 'cv6Rpg', 'viewPublisher', 'allow', 0)
+		");
+
+		$this->applyAdminPermission('cv6ManageRpg', 'cv6ManagePublisher');
+
+		$this->app()->jobManager()->enqueueUnique('permissionRebuild', 'XF:PermissionRebuild');
 	}
 
 	public function postInstall(array &$stateChanges): void
@@ -107,6 +147,9 @@ class Setup extends AbstractSetup
 	{
 		$this->deleteWidget('cv6_rpg_dashboard_genres');
 		$this->deleteWidget('cv6_campaign_main_assets');
+		$this->db()->delete('xf_permission_entry', 'permission_group_id = ? AND permission_id = ?', ['cv6Rpg', 'viewPublisher']);
+		$this->db()->delete('xf_admin_permission_entry', 'admin_permission_id = ?', ['cv6ManageRpg']);
+		$this->dropColumnIfExists('xf_cv6_publisher', 'country_code');
 		$this->dropColumnIfExists('xf_cv6_rolls', 'cv6_character_id');
 		$this->dropColumnIfExists('xf_cv6_character_field', ['cv6_rpg_rollable', 'cv6_rpg_roll_config']);
 		$this->dropColumnIfExists('xf_cv6_character', 'cv6_rpg_dice_set');
@@ -537,6 +580,7 @@ class Setup extends AbstractSetup
 			$table->addColumn('description', 'text');
 			$table->addColumn('logo_url', 'varchar', 250)->setDefault('');
 			$table->addColumn('url', 'varchar', 250)->setDefault('');
+			$table->addColumn('country_code', 'varchar', 2)->setDefault('');
 			$table->addColumn('license_notice', 'mediumtext')->nullable();
 			$table->addColumn('active', 'bool')->setDefault(1);
 			$table->addColumn('display_order', 'int', 10)->setDefault(1);

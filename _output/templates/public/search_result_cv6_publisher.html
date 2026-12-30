@@ -1,0 +1,35 @@
+<xf:css src="structured_list.less" />
+
+<li class="block-row block-row--separated">
+	<div class="contentRow">
+		<div class="contentRow-figure">
+			<xf:if is="$publisher.logo_url">
+				<img src="{{ base_url($publisher.logo_url) }}" alt="{$publisher.title}" width="48" height="48" loading="lazy" decoding="async" />
+			<xf:else />
+				&nbsp;
+			</xf:if>
+		</div>
+
+		<div class="contentRow-main">
+			<h3 class="contentRow-title">
+				<a href="{{ link('rpg/publisher', $publisher) }}">{{ highlight($publisher.title, $options.term) }}</a>
+			</h3>
+
+			<div class="contentRow-snippet">
+				{{ snippet($publisher.description, 300, {'term': $options.term, 'stripQuote': true}) }}
+			</div>
+
+			<div class="contentRow-minor contentRow-minor--hideLinks">
+				<ul class="listInline listInline--bullet">
+					<li>{{ phrase('cv6_rpg_publisher') }}</li>
+					<xf:if is="$publisher.country_name">
+						<li>{$publisher.country_name}</li>
+					</xf:if>
+					<xf:if is="$publisher.url">
+						<li><a href="{$publisher.url}" target="_blank" rel="noopener">{{ phrase('cv6_rpg_visit_publisher_website') }}</a></li>
+					</xf:if>
+				</ul>
+			</div>
+		</div>
+	</div>
+</li>

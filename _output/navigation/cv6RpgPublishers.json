@@ -1,0 +1,11 @@
+{
+    "parent_navigation_id": "cv6Rpg",
+    "display_order": 400,
+    "navigation_type_id": "basic",
+    "type_config": {
+        "link": "{{ link('rpg/publisher') }}",
+        "display_condition": "$xf.options.cv6RpgEnablePublisher && $xf.visitor.hasPermission('cv6Rpg', 'viewPublisher')",
+        "extra_attributes": []
+    },
+    "enabled": true
+}

@@ -1,0 +1,1 @@
+Choose which views are available in the public publisher directory and which view is used by default.

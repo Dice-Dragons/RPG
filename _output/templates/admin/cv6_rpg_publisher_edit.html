@@ -35,6 +35,13 @@
 			<xf:textboxrow name="url" value="{$publisher.url}" maxlength="{{ max_length($publisher, 'url') }}"
 				label="{{ phrase('cv6_rpg_url') }}" explain="{{ phrase('cv6_rpg_url_explain') }}" />
 
+			<xf:selectrow name="country_code" value="{$publisher.country_code}"
+				label="{{ phrase('cv6_rpg_publisher_country') }}"
+				explain="{{ phrase('cv6_rpg_publisher_country_explain') }}">
+				<xf:option value="">{{ phrase('none') }}</xf:option>
+				<xf:options source="$countries" />
+			</xf:selectrow>
+
 			<xf:textarearow name="license_notice" value="{$publisher.license_notice}"
 				rows="4"
 				autosize="true"

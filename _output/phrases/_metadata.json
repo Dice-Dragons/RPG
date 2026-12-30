@@ -113,6 +113,12 @@
         "version_string": "1.2.0 Beta 1",
         "hash": "f5f3d8889e4a7280df3846aeda33007e"
     },
+    "cv6_rpg_about_publisher.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "88beb1ebf5206e981e539929532d370e"
+    },
     "cv6_rpg_active_settings.txt": {
         "global_cache": false,
         "version_id": 1000031,
@@ -184,6 +190,12 @@
         "version_id": 1000031,
         "version_string": "1.0.0 Beta 1",
         "hash": "d7b304b3aee442f7d5e377d332d7a584"
+    },
+    "cv6_rpg_addon_desc_sceneboard.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "03116973f81cdc6bd319fa96b6966515"
     },
     "cv6_rpg_addon_desc_timeline.txt": {
         "global_cache": false,
@@ -611,6 +623,12 @@
         "version_string": "1.0.0 Beta 1",
         "hash": "7877a2808f059148bf05aaf40b9c59ec"
     },
+    "cv6_rpg_no_publishers_match_filters.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "c2a125cc49d71b8980d1ca5091c7ce0e"
+    },
     "cv6_rpg_not_installed.txt": {
         "global_cache": false,
         "version_id": 1000031,
@@ -646,6 +664,12 @@
         "version_id": 1000031,
         "version_string": "1.0.0 Beta 1",
         "hash": "200168b9862d80b51fe900f8728a79bd"
+    },
+    "cv6_rpg_please_enter_valid_country_code.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "a3a48a75b1b3e814354f94e3fd43d8f7"
     },
     "cv6_rpg_please_enter_valid_cssclass.txt": {
         "global_cache": false,
@@ -713,6 +737,18 @@
         "version_string": "1.0.0 Beta 1",
         "hash": "45b2b8a5351128add33a1317c9055eb9"
     },
+    "cv6_rpg_publisher_country.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "59716c97497eb9694541f7c3d37b1a4d"
+    },
+    "cv6_rpg_publisher_country_explain.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "6539e99f693685b5af1d68760481a7de"
+    },
     "cv6_rpg_publisher_image_explain.txt": {
         "global_cache": false,
         "version_id": 1000031,
@@ -731,6 +767,12 @@
         "version_string": "1.0.0 Beta 1",
         "hash": "10710c9d970742e335da335018d3f9cf"
     },
+    "cv6_rpg_publisher_inactive.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "820cbfb8cd2bc33d64811ad78d7fe048"
+    },
     "cv6_rpg_publisher_license_notice.txt": {
         "global_cache": false,
         "version_id": 1000031,
@@ -743,6 +785,24 @@
         "version_string": "1.0.0 Beta 1",
         "hash": "4c8ed48978eaec5c69e6dd1107c6eaef"
     },
+    "cv6_rpg_publisher_logo_missing.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "b7cc4df2dec3f29b11e41ae8877bebc2"
+    },
+    "cv6_rpg_publisher_logo_uploaded.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "9147e64e12a04c5fa07b03e19dfd1348"
+    },
+    "cv6_rpg_publisher_no_logo.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "f16535c070516568e86b5045a984951d"
+    },
     "cv6_rpg_publisher_title.txt": {
         "global_cache": false,
         "version_id": 1000031,
@@ -754,6 +814,18 @@
         "version_id": 1000031,
         "version_string": "1.0.0 Beta 1",
         "hash": "e9e1722cc9361cbae6cbebdb80db87e7"
+    },
+    "cv6_rpg_publisher_view_cards.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "cd81f9f55969c822377f076017bb3484"
+    },
+    "cv6_rpg_publisher_view_list.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "94d661e9d4163ea6f2db889e2900ac22"
     },
     "cv6_rpg_publisher_x.txt": {
         "global_cache": false,
@@ -803,6 +875,12 @@
         "version_string": "1.0.0 Beta 1",
         "hash": "480f242a7d307ae5bc0d1c254a7d5ed5"
     },
+    "cv6_rpg_requested_publisher_not_found.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "9172985c3d581802329bf6d73804ef6f"
+    },
     "cv6_rpg_resource_page.txt": {
         "global_cache": false,
         "version_id": 1000031,
@@ -844,6 +922,12 @@
         "version_id": 1000031,
         "version_string": "1.0.0 Beta 1",
         "hash": "f4f70727dc34561dfde1a3c529b6205c"
+    },
+    "cv6_rpg_showing_x_publishers.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "6c0dea322300b997e624db179dec1442"
     },
     "cv6_rpg_slug_must_be_unique.txt": {
         "global_cache": false,
@@ -977,6 +1061,12 @@
         "version_string": "1.0.0 Beta 1",
         "hash": "0d9f6920403b9b30e6baec14dfd6dfb2"
     },
+    "cv6_rpg_visit_publisher_website.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "0f57e963539a451945510fa968fd6ab2"
+    },
     "cv6_rpg_wireset_count.txt": {
         "global_cache": false,
         "version_id": 1000031,
@@ -995,11 +1085,29 @@
         "version_string": "1.0.0 Beta 1",
         "hash": "fb8c4c204881d5d1f5bcce81f715fc36"
     },
+    "nav.cv6RpgPublishers.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "1ec46a3c476af55e505c6885aa43baf8"
+    },
     "option.cv6RpgDefaultCampaignWiresets.txt": {
         "global_cache": false,
         "version_id": 1000031,
         "version_string": "1.0.0 Beta 1",
         "hash": "29958839c8c761aa51ee976eef54d07b"
+    },
+    "option.cv6RpgEnableGenre.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "a2a3380ee7a3fef09dfdca1dba49b8a8"
+    },
+    "option.cv6RpgEnablePublisher.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "93b36011c5760e2283c55b14d8f70965"
     },
     "option.cv6RpgEnableThreadCompanion.txt": {
         "global_cache": false,
@@ -1007,17 +1115,41 @@
         "version_string": "1.0.0 Beta 1",
         "hash": "a9f557b101801a3e4912e246e5ca1955"
     },
+    "option.cv6RpgPublisherViews.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "3bb49a85a4b9bca8a0128a54afeeba47"
+    },
     "option_explain.cv6RpgDefaultCampaignWiresets.txt": {
         "global_cache": false,
         "version_id": 1000031,
         "version_string": "1.0.0 Beta 1",
         "hash": "cbeb3676a3210e3606a446a802f47e80"
     },
+    "option_explain.cv6RpgEnableGenre.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "1be8b454974c59c9f6aab035a8433300"
+    },
+    "option_explain.cv6RpgEnablePublisher.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "d3490d7206dba17ec10ea0e13e34471a"
+    },
     "option_explain.cv6RpgEnableThreadCompanion.txt": {
         "global_cache": false,
         "version_id": 1000031,
         "version_string": "1.0.0 Beta 1",
         "hash": "09ae4d70d5a79ca293e0702d1df3750f"
+    },
+    "option_explain.cv6RpgPublisherViews.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "9f699d70cad6d76b228a45dbbfd81f2a"
     },
     "option_group.cv6Rpg.txt": {
         "global_cache": false,
@@ -1030,6 +1162,18 @@
         "version_id": 1000031,
         "version_string": "1.0.0 Beta 1",
         "hash": "4345f414b0adaeeb228886c9a8690229"
+    },
+    "permission.cv6Rpg_viewPublisher.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "167f51f00a8eabfd71672ef3594c1e72"
+    },
+    "permission_interface.cv6RpgPermissions.txt": {
+        "global_cache": false,
+        "version_id": 1000033,
+        "version_string": "1.0.0 Beta 3",
+        "hash": "a6f4841fd3554dd41811b9c7b88057ea"
     },
     "style_prop.cv6Genre_cyberpunk.txt": {
         "global_cache": false,

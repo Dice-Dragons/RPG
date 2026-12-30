@@ -18,9 +18,13 @@ use XF\Mvc\Entity\Structure;
  * @property string $description
  * @property string $logo_url
  * @property string $url
+ * @property string $country_code
  * @property string|null $license_notice
  * @property bool $active
  * @property int $display_order
+ *
+ * GETTERS
+ * @property-read string $country_name
  *
  * RELATIONS
  * @property-read AbstractCollection<\cv6\CharEdit\Entity\Setting> $Settings
@@ -29,11 +33,15 @@ class Publisher extends Entity implements LinkableInterface, ViewableInterface
 {
 	public function canView(&$error = null)
 	{
-		if (\XF::isAddOnActive('cv6/CharEdit') && method_exists(\XF::visitor(), 'hasCharacterPermission'))
+		if (!\XF::options()->cv6RpgEnablePublisher)
 		{
-			return $this->hasPermission('viewSetting');
+			return false;
 		}
-		return true;
+		if (!$this->active)
+		{
+			return false;
+		}
+		return \XF::visitor()->hasPermission('cv6Rpg', 'viewPublisher');
 	}
 
 	public function canEdit(&$error = null)
@@ -59,14 +67,13 @@ class Publisher extends Entity implements LinkableInterface, ViewableInterface
 
 	public function getContentUrl(bool $canonical = false, array $extraParams = [], $hash = null)
 	{
-		$routePrefix = \XF::isAddOnActive('cv6/CharEdit') ? 'char/publisher' : 'rpg/publishers';
-		$route = ($canonical ? 'canonical:' : '') . $routePrefix;
+		$route = ($canonical ? 'canonical:' : '') . 'rpg/publisher';
 		return $this->app()->router('public')->buildLink($route, $this, $extraParams, $hash);
 	}
 
 	public function getContentPublicRoute()
 	{
-		return \XF::isAddOnActive('cv6/CharEdit') ? 'char/publisher' : 'rpg/publishers';
+		return 'rpg/publisher';
 	}
 
 	public function getContentTitle(string $context = '')
@@ -91,6 +98,39 @@ class Publisher extends Entity implements LinkableInterface, ViewableInterface
 		}
 
 		return true;
+	}
+
+	protected function verifyCountryCode(&$value)
+	{
+		/** @var \cv6\RPG\Data\Country $countryData */
+		$countryData = $this->app()->data('cv6\RPG:Country');
+		$code = $countryData->normalizeCode((string)$value);
+		if ($code === '')
+		{
+			$value = '';
+			return true;
+		}
+
+		if (!$countryData->isValidCountryCode($code))
+		{
+			$this->error(\XF::phrase('cv6_rpg_please_enter_valid_country_code'), 'country_code');
+			return false;
+		}
+
+		$value = $code;
+		return true;
+	}
+
+	public function getCountryName(): string
+	{
+		if ($this->country_code === '')
+		{
+			return '';
+		}
+
+		/** @var \cv6\RPG\Data\Country $countryData */
+		$countryData = $this->app()->data('cv6\RPG:Country');
+		return $countryData->getCountryName($this->country_code);
 	}
 
 	public function getSettings(bool $includeCo = true)
@@ -154,6 +194,12 @@ class Publisher extends Entity implements LinkableInterface, ViewableInterface
 			'description' => ['type' => self::STR, 'required' => 'cv6_rpg_please_enter_valid_description', 'maxLength' => 10000],
 			'logo_url' => ['type' => self::STR, 'maxLength' => 250, 'default' => ''],
 			'url' => ['type' => self::STR, 'maxLength' => 250, 'default' => ''],
+			'country_code' => [
+				'type' => self::STR,
+				'maxLength' => 2,
+				'default' => '',
+				'verify' => 'verifyCountryCode',
+			],
 			'license_notice' => ['type' => self::STR, 'nullable' => true, 'default' => null],
 			'active' => ['type' => self::BOOL, 'default' => true],
 			'display_order' => ['type' => self::UINT, 'default' => 1],
@@ -163,7 +209,9 @@ class Publisher extends Entity implements LinkableInterface, ViewableInterface
 				'checkForUpdates' => ['title', 'description', 'active'],
 			],
 		];
-		$structure->getters = [];
+		$structure->getters = [
+			'country_name' => true,
+		];
 		$structure->relations = [];
 
 		if (\XF::isAddOnActive('cv6/CharEdit'))

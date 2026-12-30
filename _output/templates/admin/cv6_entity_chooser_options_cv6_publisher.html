@@ -1,0 +1,6 @@
+<xf:radiorow label="{{ phrase('cv6_chooser_method') }}" name="cv6_options[chooser][method]" value="{{ $options.method ?: 'all' }}" listclass="listColumns">
+	<xf:options source="$chooseroptions.method" />
+</xf:radiorow>
+<xf:checkboxrow label="{{ phrase('cv6_choose') }}" name="cv6_options[chooser][items]" value="{$options.items}">
+	<xf:options source="$chooseroptions.items" />
+</xf:checkboxrow>

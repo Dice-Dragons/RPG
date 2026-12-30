@@ -247,7 +247,7 @@
 	arg-noneLabel="{{ phrase('(none)') }}"
 	arg-checkOption="{{ true }}">
 
-	<xf:if is="(!$checkOption || $xf.options.cv6EnableGenre) && $genres is not empty">
+	<xf:if is="(!$checkOption || $xf.options.cv6RpgEnableGenre) && $genres is not empty">
 		<xf:selectrow name="{$name}" value="{$value}" label="{$label}" explain="{$explain}" hint="{$hint}">
 			<xf:if is="$includeNone">
 				<xf:option value="0">{$noneLabel}</xf:option>

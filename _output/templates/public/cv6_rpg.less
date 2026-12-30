@@ -430,3 +430,410 @@
 		}
 	</xf:foreach>
 </xf:if>
+
+// =========================================================================
+// RPG Suite Publishers (Cards, Index View & Detail Hero)
+// =========================================================================
+
+.cv6-publisher-logoTile
+{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: @xf-borderColorHeavy;
+	border: @xf-borderSize solid @xf-borderColor;
+	border-radius: @xf-borderRadiusSmall;
+	box-sizing: border-box;
+	overflow: hidden;
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+
+	img
+	{
+		max-width: 100%;
+		max-height: 100%;
+		object-fit: contain;
+		display: block;
+	}
+
+	&__placeholder
+	{
+		color: @xf-textColorMuted;
+		opacity: 0.7;
+	}
+
+	& when (@xf-styleType = dark)
+	{
+		background: @xf-paletteNeutral2;
+		border-color: @xf-borderColor;
+
+		.cv6-publisher-logoTile__placeholder
+		{
+			color: @xf-paletteNeutral3;
+		}
+	}
+
+	:root[data-color-scheme="dark"] &,
+	html[data-color-scheme="dark"] &
+	{
+		background: @xf-paletteNeutral2;
+		border-color: @xf-borderColor;
+
+		.cv6-publisher-logoTile__placeholder
+		{
+			color: @xf-paletteNeutral3;
+		}
+	}
+
+	@media (prefers-color-scheme: dark)
+	{
+		:root:not([data-color-scheme="light"]) &,
+		html:not([data-color-scheme="light"]) &
+		{
+			background: @xf-paletteNeutral2;
+			border-color: @xf-borderColor;
+
+			.cv6-publisher-logoTile__placeholder
+			{
+				color: @xf-paletteNeutral3;
+			}
+		}
+	}
+
+	&--card
+	{
+		width: 100%;
+		height: 76px;
+		padding: 8px 12px;
+	}
+
+	&--mini
+	{
+		width: 38px;
+		height: 24px;
+		padding: 2px 4px;
+		flex-shrink: 0;
+
+		.cv6-publisher-logoTile__placeholder
+		{
+			font-size: 0.78rem;
+		}
+	}
+}
+
+.cv6-publisher-grid
+{
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: @xf-paddingMedium;
+}
+
+.cv6-publisher-card
+{
+	display: flex;
+	flex-direction: column;
+	gap: @xf-paddingSmall;
+	margin: 0;
+	padding: @xf-paddingMedium;
+	text-decoration: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+
+	&:hover
+	{
+		text-decoration: none;
+		border-color: @xf-borderColorHeavy;
+		box-shadow: 0 2px 8px fade(@xf-paletteNeutral3, 18%);
+		transform: translateY(-1px);
+
+		.cv6-publisher-logoTile
+		{
+			background: xf-intensify(@xf-borderColorHeavy, 4%);
+		}
+
+		:root[data-color-scheme="dark"] &,
+		html[data-color-scheme="dark"] &
+		{
+			.cv6-publisher-logoTile
+			{
+				background: lighten(@xf-paletteNeutral2, 8%);
+			}
+		}
+	}
+
+	&__body
+	{
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	&__title
+	{
+		font-weight: @xf-fontWeightHeavy;
+		font-size: @xf-fontSizeNormal;
+		color: @xf-linkColor;
+		line-height: 1.25;
+	}
+
+	&__badges
+	{
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px;
+	}
+
+	&__snippet
+	{
+		font-size: @xf-fontSizeSmaller;
+		color: @xf-textColorMuted;
+		line-height: 1.35;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+}
+
+.cv6-publisher--list
+{
+	columns: 4 300px;
+	column-gap: @xf-paddingLargest;
+	column-rule: @xf-borderSize solid @xf-borderColor;
+
+	div.cv6-publisher--char
+	{
+		display: inline-block;
+		width: 100%;
+
+		span.cv6-mainchar
+		{
+			display: inline-block;
+			width: 35px;
+			height: 35px;
+			padding-top: 2px;
+			text-align: center;
+			font-size: @xf-fontSizeLarger;
+			font-weight: @xf-fontWeightHeavy;
+			color: @xf-chromeTextColor;
+			background: linear-gradient(0deg, @xf-chromeBg, xf-diminish(@xf-chromeBg, 10%));
+			border: @xf-borderSizeMinorFeature solid @xf-chromeTextColor;
+			border-radius: 50%;
+			box-sizing: border-box;
+		}
+
+		ul
+		{
+			padding: 0;
+			list-style-type: none;
+
+			li
+			{
+				padding: @xf-paddingSmall;
+			}
+		}
+	}
+
+	.cv6-publisher-list-item
+	{
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: @xf-paddingSmall;
+	}
+
+	.cv6-publisher-list-main
+	{
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+		flex: 1 1 auto;
+	}
+
+	.cv6-publisher-list-link
+	{
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-width: 0;
+	}
+
+	.cv6-publisher-list-name
+	{
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.cv6-publisher-country-code
+	{
+		font-size: @xf-fontSizeSmallest;
+		flex-shrink: 0;
+	}
+
+	.cv6-publisher-list-counts
+	{
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		flex-shrink: 0;
+	}
+
+	.cv6-publisher-list-count
+	{
+		flex-shrink: 0;
+	}
+}
+
+.cv6-publisher-hero-country
+{
+	text-decoration: none;
+
+	&:hover
+	{
+		text-decoration: none;
+		opacity: 0.9;
+	}
+}
+
+.cv6-publisher-hero
+{
+	display: flex;
+	align-items: center;
+	gap: @xf-paddingLargest;
+
+	@media (max-width: @xf-responsiveMedium)
+	{
+		flex-direction: column;
+		text-align: center;
+		gap: @xf-paddingMedium;
+	}
+
+	.cv6-publisher-hero-logo
+	{
+		flex-shrink: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: @xf-borderColorHeavy;
+		border: @xf-borderSize solid @xf-borderColor;
+		border-radius: @xf-borderRadiusMedium;
+		padding: @xf-paddingMedium;
+		width: 180px;
+		height: 100px;
+		box-sizing: border-box;
+
+		& when (@xf-styleType = dark)
+		{
+			background: @xf-paletteNeutral2;
+			border-color: @xf-borderColor;
+		}
+
+		:root[data-color-scheme="dark"] &,
+		html[data-color-scheme="dark"] &
+		{
+			background: @xf-paletteNeutral2;
+			border-color: @xf-borderColor;
+		}
+
+		@media (prefers-color-scheme: dark)
+		{
+			:root:not([data-color-scheme="light"]) &,
+			html:not([data-color-scheme="light"]) &
+			{
+				background: @xf-paletteNeutral2;
+				border-color: @xf-borderColor;
+			}
+		}
+
+		@media (max-width: @xf-responsiveMedium)
+		{
+			margin: 0 auto;
+			width: 160px;
+			height: 90px;
+		}
+
+		a
+		{
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 100%;
+			height: 100%;
+		}
+
+		img
+		{
+			width: 100%;
+			height: 100%;
+			max-width: 100%;
+			max-height: 100%;
+			object-fit: contain;
+			display: block;
+		}
+	}
+
+	.cv6-publisher-hero-info
+	{
+		flex-grow: 1;
+		min-width: 0;
+
+		.cv6-publisher-hero-title
+		{
+			margin: 0 0 @xf-paddingSmall 0;
+			font-size: @xf-fontSizeLargest;
+			font-weight: @xf-fontWeightHeavy;
+			color: @xf-majorHeadingTextColor;
+		}
+
+		.cv6-publisher-hero-meta
+		{
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: @xf-paddingMedium;
+
+			@media (max-width: @xf-responsiveMedium)
+			{
+				justify-content: center;
+			}
+
+			.label,
+			.badge
+			{
+				display: inline-flex;
+				align-items: center;
+				gap: 5px;
+			}
+
+			.cv6-publisher-hero-weblink
+			{
+				font-size: @xf-fontSizeSmall;
+				color: @xf-textColorMuted;
+				word-break: break-all;
+
+				&:hover
+				{
+					color: @xf-linkColor;
+					text-decoration: underline;
+				}
+
+				.fa--xf, svg, i
+				{
+					margin-right: 3px;
+				}
+			}
+		}
+	}
+}
+
+.cv6-publisher-description
+{
+	.cv6-detailview
+	{
+		font-size: @xf-fontSizeNormal;
+		line-height: @xf-lineHeightDefault;
+	}
+}

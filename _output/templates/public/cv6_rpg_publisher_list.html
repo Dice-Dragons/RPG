@@ -1,0 +1,147 @@
+<xf:title>{{ phrase('cv6_rpg_publishers') }}</xf:title>
+<xf:css src="cv6_rpg.less" />
+
+<xf:pageaction>
+	<xf:if is="$providerFilters is not empty || $countryOptions is not empty">
+		<xf:button class="menuTrigger" data-xf-click="menu" aria-expanded="false" aria-haspopup="true">
+			<xf:fa icon="fa-filter" />
+			<xf:if is="$activeFilterButtonLabel">
+				{$activeFilterButtonLabel}
+			<xf:else />
+				{{ phrase('filters') }}
+			</xf:if>
+		</xf:button>
+		<div class="menu" data-menu="menu" aria-hidden="true">
+			<div class="menu-content">
+				<h4 class="menu-header">{{ phrase('show_only:') }}</h4>
+				<a href="{{ link('rpg/publisher', null, $activeFilters|replace($clearFilterParams)) }}" class="menu-linkRow {{ !$hasActiveFilters ? 'is-selected' : '' }}">
+					{{ phrase('all') }} <span class="u-pullRight u-muted">{$publisherData.alltotal}</span>
+				</a>
+				<xf:if is="$providerFilters is not empty">
+					<xf:foreach loop="$providerFilters" value="$pf">
+						<a href="{{ link('rpg/publisher', null, $activeFilters|replace($pf.filter_key, $pf.is_active ? null : 1)) }}" class="menu-linkRow {{ $pf.is_active ? 'is-selected' : '' }}">
+							{$pf.filter_label} <span class="u-pullRight u-muted">{$pf.total_with_items}</span>
+						</a>
+					</xf:foreach>
+				</xf:if>
+				<xf:if is="$countryOptions is not empty">
+					<hr class="menu-separator" />
+					<xf:foreach loop="$countryOptions" value="$opt">
+						<a href="{{ link('rpg/publisher', null, $activeFilters|replace('country', $countryFilter == $opt.code ? null : $opt.code)) }}" class="menu-linkRow {{ $countryFilter == $opt.code ? 'is-selected' : '' }}">
+							{$opt.name} <span class="u-pullRight u-muted">{$opt.count}</span>
+						</a>
+					</xf:foreach>
+				</xf:if>
+			</div>
+		</div>
+	</xf:if>
+
+	<xf:if is="$activeViewCount > 1">
+		<div class="buttonGroup">
+			<xf:if is="$activeViews.grid">
+				<xf:button href="{{ link('rpg/publisher', null, $activeFilters|replace('view', $defaultView == 'grid' ? null : 'grid')) }}" fa="fa-th" class="{{ $viewMode == 'grid' ? 'button--primary' : '' }}">{{ phrase('cv6_rpg_publisher_view_cards') }}</xf:button>
+			</xf:if>
+			<xf:if is="$activeViews.list">
+				<xf:button href="{{ link('rpg/publisher', null, $activeFilters|replace('view', $defaultView == 'list' ? null : 'list')) }}" fa="fa-list" class="{{ $viewMode == 'list' ? 'button--primary' : '' }}">{{ phrase('cv6_rpg_publisher_view_list') }}</xf:button>
+			</xf:if>
+		</div>
+	</xf:if>
+</xf:pageaction>
+
+<xf:if is="$publisherData.flat is empty">
+	<div class="blockMessage">
+		<xf:if is="$hasActiveFilters">
+			{{ phrase('cv6_rpg_no_publishers_match_filters') }}
+		<xf:else />
+			{{ phrase('cv6_rpg_no_publishers_have_been_added_yet') }}
+		</xf:if>
+	</div>
+<xf:elseif is="$viewMode == 'list'" />
+	<div class="block">
+		<div class="block-container">
+			<div class="block-body block-row cv6-publisher--list">
+				<xf:foreach loop="$publisherData.publisher" key="$char" value="$list">
+					<div class="cv6-publisher--char">
+						<span class="cv6-mainchar">{$char}</span>
+						<ul>
+							<xf:foreach loop="$list" value="$publisher">
+								<li class="cv6-publisher-list-item">
+									<div class="cv6-publisher-list-main">
+										<a href="{{ link('rpg/publisher', $publisher) }}" class="cv6-publisher-list-link">
+											<span class="cv6-publisher-logoTile cv6-publisher-logoTile--mini">
+												<xf:if is="$publisher.logo_url">
+													<img src="{{ base_url($publisher.logo_url) }}" alt="" loading="lazy" decoding="async" />
+												<xf:else />
+													<xf:fa icon="fa-book-open" class="cv6-publisher-logoTile__placeholder" />
+												</xf:if>
+											</span>
+											<span class="cv6-publisher-list-name">{$publisher.title}</span>
+										</a>
+										<xf:if is="$publisher.country_code">
+											<span class="label label--subtle cv6-publisher-country-code" title="{$publisher.country_name}">{$publisher.country_code}</span>
+										</xf:if>
+									</div>
+									<xf:set var="$pubBadges" value="{$providerBadgesByPublisher.{$publisher.publisher_id}}" />
+									<xf:if is="$pubBadges is not empty">
+										<span class="cv6-publisher-list-counts">
+											<xf:foreach loop="$pubBadges" value="$badge">
+												<span class="label label--accent cv6-publisher-list-count" title="{$badge.title}">{$badge.count}</span>
+											</xf:foreach>
+										</span>
+									</xf:if>
+								</li>
+							</xf:foreach>
+						</ul>
+					</div>
+				</xf:foreach>
+			</div>
+
+			<div class="block-footer">
+				<span class="block-footer-counter">{{ phrase('cv6_rpg_showing_x_publishers', {'total': $publisherData.totalpublisher}) }}</span>
+			</div>
+		</div>
+	</div>
+<xf:else />
+	<div class="cv6-publisher-grid">
+		<xf:foreach loop="$publisherData.flat" value="$publisher">
+			<xf:set var="$pubBadges" value="{$providerBadgesByPublisher.{$publisher.publisher_id}}" />
+			<a href="{{ link('rpg/publisher', $publisher) }}" class="cv6-publisher-card block-container">
+				<div class="cv6-publisher-logoTile cv6-publisher-logoTile--card">
+					<xf:if is="$publisher.logo_url">
+						<img src="{{ base_url($publisher.logo_url) }}" alt="{$publisher.title}" loading="lazy" decoding="async" />
+					<xf:else />
+						<xf:fa icon="fa-book-open" class="cv6-publisher-logoTile__placeholder" />
+					</xf:if>
+				</div>
+				<div class="cv6-publisher-card__body">
+					<div class="cv6-publisher-card__head">
+						<span class="cv6-publisher-card__title">{$publisher.title}</span>
+					</div>
+					<xf:if is="$publisher.country_name || $pubBadges is not empty">
+						<div class="cv6-publisher-card__badges">
+							<xf:if is="$publisher.country_name">
+								<span class="label label--subtle">{$publisher.country_name}</span>
+							</xf:if>
+							<xf:if is="$pubBadges is not empty">
+								<xf:foreach loop="$pubBadges" value="$badge">
+									<span class="label label--accent">{$badge.label}</span>
+								</xf:foreach>
+							</xf:if>
+						</div>
+					</xf:if>
+					<xf:if is="$publisher.description">
+						<div class="cv6-publisher-card__snippet">
+							{{ snippet($publisher.description, 120, {'stripQuote': true, 'stripBbCode': true, 'stripHtml': true}) }}
+						</div>
+					</xf:if>
+				</div>
+			</a>
+		</xf:foreach>
+	</div>
+
+	<div class="block-outer block-outer--after">
+		<div class="block-outer-main">
+			<span class="u-muted">{{ phrase('cv6_rpg_showing_x_publishers', {'total': $publisherData.totalpublisher}) }}</span>
+		</div>
+	</div>
+</xf:if>

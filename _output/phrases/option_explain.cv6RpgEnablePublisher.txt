@@ -1,0 +1,1 @@
+Enables the public RPG Suite publisher directory and detail pages at /rpg/publisher/.

@@ -1,0 +1,1 @@
+Enable this option to use genres for display and filtering across the RPG Suite.<br />Genres can still be used to style character sheets when disabled.

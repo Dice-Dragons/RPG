@@ -157,6 +157,10 @@ class PublisherImport extends AbstractService
 				$publisher->description = (string)($item['description'] ?? '');
 				$publisher->logo_url = (string)($item['logo_url'] ?? '');
 				$publisher->url = (string)($item['url'] ?? '');
+				if (array_key_exists('country_code', $item))
+				{
+					$publisher->country_code = strtoupper(trim((string)$item['country_code']));
+				}
 				$publisher->active = !empty($item['active']);
 				$publisher->display_order = (int)($item['display_order'] ?? 1);
 

@@ -16,6 +16,7 @@
   - `cv6/DiceRoller` (`[DD] Dice Roller`)
   - `cv6/BattleMaps` (`[DD] BattleMap Generator`)
   - `cv6/Handout` (`[DD] Handout Generator`)
+  - `cv6/SceneBoard` (`[DD] Scene Board`)
 
 ## 2. Database Schema (`Setup.php`)
 - `xf_cv6_genre`: Central RPG genre management (`genre_id`, `class`, `icon`, `property_id`, `active`, `display_order`, `setting_count`, `map_count`, `wireset_count`).

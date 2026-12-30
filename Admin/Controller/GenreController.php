@@ -34,7 +34,7 @@ class GenreController extends AbstractController
 		$style = $this->assertRecordExists('XF:Style', \XF::options()->defaultStyleId);
 		$genreField = null;
 
-		if (\XF::isAddOnActive('cv6/CharEdit') && !empty(\XF::options()->cv6EnableGenre))
+		if (\XF::isAddOnActive('cv6/CharEdit') && !empty(\XF::options()->cv6RpgEnableGenre))
 		{
 			$genreFinder = $this->finder('cv6\CharEdit:SettingField');
 			if (method_exists($genreFinder, 'forGenre'))

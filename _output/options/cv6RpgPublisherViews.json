@@ -1,0 +1,16 @@
+{
+    "edit_format": "callback",
+    "edit_format_params": "cv6\\RPG\\Option\\Publisher::renderPublisherViews",
+    "data_type": "array",
+    "sub_options": [
+        "enabled",
+        "default"
+    ],
+    "validation_class": "cv6\\RPG\\Option\\Publisher",
+    "validation_method": "verifyPublisherViews",
+    "advanced": false,
+    "default_value": "{\"enabled\":{\"grid\":true,\"list\":true},\"default\":\"grid\"}",
+    "relations": {
+        "cv6Rpg": 40
+    }
+}

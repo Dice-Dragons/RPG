@@ -1,0 +1,5 @@
+{
+    "description": "<p>Allows add-ons to register item counts, filter toggles, and badge labels for the public RPG Suite publisher directory.</p>\n<p>Callback signature: <code>array &amp;$providers, array $publishers, \\cv6\\RPG\\Pub\\Controller\\PublisherController $controller</code></p>",
+    "arguments": null,
+    "hint_description": null
+}

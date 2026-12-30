@@ -1,0 +1,5 @@
+{
+    "description": "<p>Allows add-ons to register content sections and hero meta badges for the public RPG Suite publisher detail page.</p>\n<p>Callback signature: <code>array &amp;$sections, \\cv6\\RPG\\Entity\\Publisher $publisher, \\cv6\\RPG\\Pub\\Controller\\PublisherController $controller</code></p>",
+    "arguments": null,
+    "hint_description": null
+}

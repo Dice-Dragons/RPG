@@ -1,0 +1,81 @@
+<xf:title>{$publisher.title} | {{ phrase('cv6_rpg_suite') }}</xf:title>
+<xf:h1>{$publisher.title}</xf:h1>
+
+<xf:breadcrumb href="{{ link('rpg/publisher') }}">{{ phrase('cv6_rpg_publishers') }}</xf:breadcrumb>
+
+<xf:if is="$publisher.url">
+	<xf:pageaction>
+		<xf:button href="{$publisher.url}" target="_blank" rel="noopener" icon="redirect" class="button--link">
+			{{ phrase('cv6_rpg_visit_publisher_website') }}
+		</xf:button>
+	</xf:pageaction>
+</xf:if>
+
+<xf:css src="cv6_rpg.less" />
+
+<xf:macro name="metadata_macros::image_url" arg-imageUrl="{$publisher.logo_url}" arg-twitterCard="summary" />
+
+<div class="block">
+	<div class="block-container">
+		<div class="block-body block-row">
+			<div class="cv6-publisher-hero">
+				<xf:if is="$publisher.logo_url">
+					<div class="cv6-publisher-hero-logo">
+						<xf:if is="$publisher.url">
+							<a href="{$publisher.url}" target="_blank" rel="noopener" title="{$publisher.title}">
+								<img src="{{ base_url($publisher.logo_url) }}" alt="{$publisher.title}" decoding="async" />
+							</a>
+						<xf:else />
+							<img src="{{ base_url($publisher.logo_url) }}" alt="{$publisher.title}" decoding="async" />
+						</xf:if>
+					</div>
+				</xf:if>
+				<div class="cv6-publisher-hero-info">
+					<h2 class="cv6-publisher-hero-title">{$publisher.title}</h2>
+					<div class="cv6-publisher-hero-meta">
+						<xf:if is="$heroBadges is not empty">
+							<xf:foreach loop="$heroBadges" value="$badgeLabel">
+								<span class="label label--accent">{$badgeLabel}</span>
+							</xf:foreach>
+						</xf:if>
+						<xf:if is="$publisher.country_name">
+							<a href="{{ link('rpg/publisher', null, {'country': $publisher.country_code}) }}" class="label label--subtle cv6-publisher-hero-country">
+								<xf:fa icon="fa-map-marker-alt" /> {$publisher.country_name}
+							</a>
+						</xf:if>
+						<xf:if is="$publisher.url">
+							<a href="{$publisher.url}" target="_blank" rel="noopener" class="cv6-publisher-hero-weblink">
+								<xf:fa icon="fa-globe" /> {$publisher.url}
+							</a>
+						</xf:if>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<xf:if is="$publisher.description">
+	<div class="block">
+		<div class="block-container">
+			<h3 class="block-header">{{ phrase('cv6_rpg_about_publisher') }}</h3>
+			<div class="block-body block-row cv6-publisher-description">
+				<div class="cv6-detailview">
+					{{ bb_code($publisher.description, 'cv6_publisher', $publisher) }}
+				</div>
+			</div>
+			<xf:if is="$publisher.canReport()">
+				<div class="block-footer">
+					<a href="{{ link('rpg/publisher/report', $publisher) }}" class="actionBar-action actionBar-action--report"
+						data-xf-click="overlay">{{ phrase('report_verb') }}</a>
+				</div>
+			</xf:if>
+		</div>
+	</div>
+</xf:if>
+
+<xf:foreach loop="$sections" value="$section">
+	<xf:if is="$section.html">
+		{$section.html|raw}
+	</xf:if>
+</xf:foreach>

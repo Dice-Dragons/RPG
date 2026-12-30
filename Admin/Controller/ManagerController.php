@@ -79,6 +79,12 @@ class ManagerController extends AbstractController
 						'icon' => 'fa-scroll',
 						'resource_url' => 'https://forum.dice-dragons.de/downloads/handout-generator.194/',
 					],
+					'cv6/SceneBoard' => [
+						'default_title' => '[DD] Scene Board',
+						'desc_phrase' => 'cv6_rpg_addon_desc_sceneboard',
+						'icon' => 'fa-tv',
+						'resource_url' => 'https://forum.dice-dragons.de/downloads/',
+					],
 				],
 			],
 			'recommended' => [
