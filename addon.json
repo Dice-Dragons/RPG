@@ -2,8 +2,8 @@
     "legacy_addon_id": "",
     "title": "[DD] RPG Suite",
     "description": "Core RPG domain platform (Genres, Publishers, Dashboard) and modular integration bridge for Character Database, Dice Roller, BattleMaps, and Handouts.",
-    "version_id": 1000033,
-    "version_string": "1.0.0 Beta 3",
+    "version_id": 1000051,
+    "version_string": "1.0.0 Release Candidate 1",
     "dev": "Hoffi",
     "dev_url": "https://forum.dice-dragons.de/mitglieder/hoffi.1/",
     "faq_url": "https://forum.dice-dragons.de/downloads/rpg-suite.191/",
@@ -21,8 +21,8 @@
             "PHP 8.2.0+"
         ],
         "cv6/Core": [
-            1060370,
-            "[DD] - Core Library 1.6.3+"
+            1080070,
+            "[DD] - Core Library 1.8.0+"
         ]
     },
     "icon": "icon-rpg.png"

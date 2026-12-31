@@ -6,8 +6,23 @@
     <sub_options>*</sub_options>
     <relation group_id="cv6Rpg" display_order="10"/>
   </option>
+  <option option_id="cv6RpgEnableGenre" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="cv6Rpg" display_order="25"/>
+  </option>
+  <option option_id="cv6RpgEnablePublisher" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="cv6Rpg" display_order="30"/>
+  </option>
   <option option_id="cv6RpgEnableThreadCompanion" edit_format="onoff" data_type="boolean" advanced="0">
     <default_value>1</default_value>
     <relation group_id="cv6Rpg" display_order="20"/>
+  </option>
+  <option option_id="cv6RpgPublisherViews" edit_format="callback" data_type="array" validation_class="cv6\RPG\Option\Publisher" validation_method="verifyPublisherViews" advanced="0">
+    <default_value>{"enabled":{"grid":true,"list":true},"default":"grid"}</default_value>
+    <edit_format_params>cv6\RPG\Option\Publisher::renderPublisherViews</edit_format_params>
+    <sub_options>enabled
+default</sub_options>
+    <relation group_id="cv6Rpg" display_order="40"/>
   </option>
 </options>

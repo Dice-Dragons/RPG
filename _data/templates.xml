@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="admin" title="cv6_rpg_admin.less" version_id="1000032" version_string="1.0.0 Beta 2"><![CDATA[.cv6-rpg-addonIcon--inactive
+  <template type="admin" title="cv6_entity_chooser_options_cv6_publisher" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[<xf:radiorow label="{{ phrase('cv6_chooser_method') }}" name="cv6_options[chooser][method]" value="{{ $options.method ?: 'all' }}" listclass="listColumns">
+	<xf:options source="$chooseroptions.method" />
+</xf:radiorow>
+<xf:checkboxrow label="{{ phrase('cv6_choose') }}" name="cv6_options[chooser][items]" value="{$options.items}">
+	<xf:options source="$chooseroptions.items" />
+</xf:checkboxrow>
+]]></template>
+  <template type="admin" title="cv6_rpg_admin.less" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[.cv6-rpg-addonIcon--inactive
 {
 	img,
 	i
@@ -30,6 +37,19 @@ a.cv6-rpg-statusAction
 	{
 		color: @xf-textColorAttention;
 		font-weight: @xf-fontWeightHeavy;
+	}
+}
+
+.cv6-rpg-logoStatus
+{
+	&--ok
+	{
+		color: @xf-successColor;
+	}
+
+	&--missing
+	{
+		color: @xf-errorColor;
 	}
 }
 ]]></template>
@@ -456,7 +476,7 @@ a.cv6-rpg-statusAction
 	</div>
 </xf:form>
 ]]></template>
-  <template type="admin" title="cv6_rpg_publisher_edit" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[<xf:if is="$publisher.isInsert()">
+  <template type="admin" title="cv6_rpg_publisher_edit" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[<xf:if is="$publisher.isInsert()">
 	<xf:title>{{ phrase('cv6_rpg_add_publisher') }}</xf:title>
 <xf:else />
 	<xf:title>{{ phrase('cv6_rpg_edit_publisher') }}: {$publisher.title}</xf:title>
@@ -493,6 +513,13 @@ a.cv6-rpg-statusAction
 			<xf:textboxrow name="url" value="{$publisher.url}" maxlength="{{ max_length($publisher, 'url') }}"
 				label="{{ phrase('cv6_rpg_url') }}" explain="{{ phrase('cv6_rpg_url_explain') }}" />
 
+			<xf:selectrow name="country_code" value="{$publisher.country_code}"
+				label="{{ phrase('cv6_rpg_publisher_country') }}"
+				explain="{{ phrase('cv6_rpg_publisher_country_explain') }}">
+				<xf:option value="">{{ phrase('none') }}</xf:option>
+				<xf:options source="$countries" />
+			</xf:selectrow>
+
 			<xf:textarearow name="license_notice" value="{$publisher.license_notice}"
 				rows="4"
 				autosize="true"
@@ -528,7 +555,7 @@ a.cv6-rpg-statusAction
 	</div>
 </xf:form>
 ]]></template>
-  <template type="admin" title="cv6_rpg_publisher_import_form" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[<xf:title>{{ phrase('cv6_rpg_import_publishers') }}</xf:title>
+  <template type="admin" title="cv6_rpg_publisher_import_form" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[<xf:title>{{ phrase('cv6_rpg_import_publishers') }}</xf:title>
 
 <xf:form action="{{ link('rpg/publisher/import') }}" ajax="true" class="block">
 	<div class="block-container">
@@ -561,6 +588,7 @@ a.cv6-rpg-statusAction
 							<xf:hiddenval name="publishers[{$i}][description]" value="{$publisher.description}" />
 							<xf:hiddenval name="publishers[{$i}][logo_url]" value="{$publisher.logo_url}" />
 							<xf:hiddenval name="publishers[{$i}][url]" value="{$publisher.url}" />
+							<xf:hiddenval name="publishers[{$i}][country_code]" value="{$publisher.country_code}" />
 							<xf:hiddenval name="publishers[{$i}][active]" value="{$publisher.active}" />
 							<xf:hiddenval name="publishers[{$i}][display_order]" value="{$publisher.display_order}" />
 						</xf:cell>
@@ -593,7 +621,8 @@ a.cv6-rpg-statusAction
 	</div>
 </xf:form>
 ]]></template>
-  <template type="admin" title="cv6_rpg_publisher_list" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[<xf:title>{{ phrase('cv6_rpg_publisher') }}</xf:title>
+  <template type="admin" title="cv6_rpg_publisher_list" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[<xf:title>{{ phrase('cv6_rpg_publisher') }}</xf:title>
+<xf:css src="cv6_rpg_admin.less" />
 
 <xf:pageaction>
 	<div class="buttonGroup">
@@ -639,6 +668,7 @@ a.cv6-rpg-statusAction
 								</xf:checkbox>
 							</xf:cell>
 							<xf:cell>{{ phrase('title') }}</xf:cell>
+							<xf:cell class="dataList-cell--min">{{ phrase('cv6_rpg_publisher_country') }}</xf:cell>
 						</xf:datarow>
 					</thead>
 				</xf:if>
@@ -650,9 +680,30 @@ a.cv6-rpg-statusAction
 						</xf:if>
 						<xf:main href="{{ link('rpg/publisher/edit', $publisher) }}">
 							<xf:label>{$publisher.title}</xf:label>
-							<xf:hint>{$publisher.url}</xf:hint>
 						</xf:main>
+						<xf:cell class="dataList-cell--min">
+							<xf:if is="$publisher.country_name">
+								<span class="label label--subtle">{$publisher.country_name}</span>
+							</xf:if>
+						</xf:cell>
 						<xf:if is="!$exportView">
+							<xf:cell class="dataList-cell--min dataList-cell--iconic">
+								<xf:if is="$publisher.logo_url">
+									<span class="cv6-rpg-logoStatus cv6-rpg-logoStatus--ok"
+										data-xf-init="tooltip"
+										title="{{ phrase('cv6_rpg_publisher_logo_uploaded')|for_attr }}"
+										aria-label="{{ phrase('cv6_rpg_publisher_logo_uploaded')|for_attr }}">
+										<xf:fa icon="fa-image" />
+									</span>
+								<xf:else />
+									<span class="cv6-rpg-logoStatus cv6-rpg-logoStatus--missing"
+										data-xf-init="tooltip"
+										title="{{ phrase('cv6_rpg_publisher_logo_missing')|for_attr }}"
+										aria-label="{{ phrase('cv6_rpg_publisher_logo_missing')|for_attr }}">
+										<xf:fa icon="fa-ban" />
+									</span>
+								</xf:if>
+							</xf:cell>
 							<xf:toggle name="active[{$publisher.publisher_id}]" selected="$publisher.active" class="dataList-cell--separated"
 								submit="true" tooltip="{{ phrase('enable_disable_x', {'title': $publisher.title}) }}" />
 							<xf:delete href="{{ link('rpg/publisher/delete', $publisher) }}" />
@@ -660,7 +711,7 @@ a.cv6-rpg-statusAction
 					</xf:datarow>
 				<xf:else />
 					<xf:datarow rowclass="dataList-row--noHover dataList-row--note">
-						<xf:cell colspan="{{ $exportView ? 2 : 3 }}" class="dataList-cell--noSearch">
+						<xf:cell colspan="{{ $exportView ? 3 : 5 }}" class="dataList-cell--noSearch">
 							{{ phrase('cv6_rpg_no_publishers_have_been_added_yet') }}
 							<a href="{{ link('rpg/publisher/add') }}">{{ phrase('cv6_rpg_create_your_first') }}</a>
 						</xf:cell>
@@ -743,7 +794,7 @@ a.cv6-rpg-statusAction
 	<xf:option name="options[show_all]" selected="$options.show_all" label="{{ phrase('cv6_rpg_genre_show_all_link') }}" />
 </xf:checkboxrow>
 ]]></template>
-  <template type="public" title="cv6_rpg.less" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[.cv6-rpg-dashboard-grid
+  <template type="public" title="cv6_rpg.less" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[.cv6-rpg-dashboard-grid
 {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -1175,6 +1226,413 @@ a.cv6-rpg-statusAction
 		}
 	</xf:foreach>
 </xf:if>
+
+// =========================================================================
+// RPG Suite Publishers (Cards, Index View & Detail Hero)
+// =========================================================================
+
+.cv6-publisher-logoTile
+{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: @xf-borderColorHeavy;
+	border: @xf-borderSize solid @xf-borderColor;
+	border-radius: @xf-borderRadiusSmall;
+	box-sizing: border-box;
+	overflow: hidden;
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+
+	img
+	{
+		max-width: 100%;
+		max-height: 100%;
+		object-fit: contain;
+		display: block;
+	}
+
+	&__placeholder
+	{
+		color: @xf-textColorMuted;
+		opacity: 0.7;
+	}
+
+	& when (@xf-styleType = dark)
+	{
+		background: @xf-paletteNeutral2;
+		border-color: @xf-borderColor;
+
+		.cv6-publisher-logoTile__placeholder
+		{
+			color: @xf-paletteNeutral3;
+		}
+	}
+
+	:root[data-color-scheme="dark"] &,
+	html[data-color-scheme="dark"] &
+	{
+		background: @xf-paletteNeutral2;
+		border-color: @xf-borderColor;
+
+		.cv6-publisher-logoTile__placeholder
+		{
+			color: @xf-paletteNeutral3;
+		}
+	}
+
+	@media (prefers-color-scheme: dark)
+	{
+		:root:not([data-color-scheme="light"]) &,
+		html:not([data-color-scheme="light"]) &
+		{
+			background: @xf-paletteNeutral2;
+			border-color: @xf-borderColor;
+
+			.cv6-publisher-logoTile__placeholder
+			{
+				color: @xf-paletteNeutral3;
+			}
+		}
+	}
+
+	&--card
+	{
+		width: 100%;
+		height: 76px;
+		padding: 8px 12px;
+	}
+
+	&--mini
+	{
+		width: 38px;
+		height: 24px;
+		padding: 2px 4px;
+		flex-shrink: 0;
+
+		.cv6-publisher-logoTile__placeholder
+		{
+			font-size: 0.78rem;
+		}
+	}
+}
+
+.cv6-publisher-grid
+{
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: @xf-paddingMedium;
+}
+
+.cv6-publisher-card
+{
+	display: flex;
+	flex-direction: column;
+	gap: @xf-paddingSmall;
+	margin: 0;
+	padding: @xf-paddingMedium;
+	text-decoration: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+
+	&:hover
+	{
+		text-decoration: none;
+		border-color: @xf-borderColorHeavy;
+		box-shadow: 0 2px 8px fade(@xf-paletteNeutral3, 18%);
+		transform: translateY(-1px);
+
+		.cv6-publisher-logoTile
+		{
+			background: xf-intensify(@xf-borderColorHeavy, 4%);
+		}
+
+		:root[data-color-scheme="dark"] &,
+		html[data-color-scheme="dark"] &
+		{
+			.cv6-publisher-logoTile
+			{
+				background: lighten(@xf-paletteNeutral2, 8%);
+			}
+		}
+	}
+
+	&__body
+	{
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	&__title
+	{
+		font-weight: @xf-fontWeightHeavy;
+		font-size: @xf-fontSizeNormal;
+		color: @xf-linkColor;
+		line-height: 1.25;
+	}
+
+	&__badges
+	{
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px;
+	}
+
+	&__snippet
+	{
+		font-size: @xf-fontSizeSmaller;
+		color: @xf-textColorMuted;
+		line-height: 1.35;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+}
+
+.cv6-publisher--list
+{
+	columns: 4 300px;
+	column-gap: @xf-paddingLargest;
+	column-rule: @xf-borderSize solid @xf-borderColor;
+
+	div.cv6-publisher--char
+	{
+		display: inline-block;
+		width: 100%;
+
+		span.cv6-mainchar
+		{
+			display: inline-block;
+			width: 35px;
+			height: 35px;
+			padding-top: 2px;
+			text-align: center;
+			font-size: @xf-fontSizeLarger;
+			font-weight: @xf-fontWeightHeavy;
+			color: @xf-chromeTextColor;
+			background: linear-gradient(0deg, @xf-chromeBg, xf-diminish(@xf-chromeBg, 10%));
+			border: @xf-borderSizeMinorFeature solid @xf-chromeTextColor;
+			border-radius: 50%;
+			box-sizing: border-box;
+		}
+
+		ul
+		{
+			padding: 0;
+			list-style-type: none;
+
+			li
+			{
+				padding: @xf-paddingSmall;
+			}
+		}
+	}
+
+	.cv6-publisher-list-item
+	{
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: @xf-paddingSmall;
+	}
+
+	.cv6-publisher-list-main
+	{
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+		flex: 1 1 auto;
+	}
+
+	.cv6-publisher-list-link
+	{
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-width: 0;
+	}
+
+	.cv6-publisher-list-name
+	{
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.cv6-publisher-country-code
+	{
+		font-size: @xf-fontSizeSmallest;
+		flex-shrink: 0;
+	}
+
+	.cv6-publisher-list-counts
+	{
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		flex-shrink: 0;
+	}
+
+	.cv6-publisher-list-count
+	{
+		flex-shrink: 0;
+	}
+}
+
+.cv6-publisher-hero-country
+{
+	text-decoration: none;
+
+	&:hover
+	{
+		text-decoration: none;
+		opacity: 0.9;
+	}
+}
+
+.cv6-publisher-hero
+{
+	display: flex;
+	align-items: center;
+	gap: @xf-paddingLargest;
+
+	@media (max-width: @xf-responsiveMedium)
+	{
+		flex-direction: column;
+		text-align: center;
+		gap: @xf-paddingMedium;
+	}
+
+	.cv6-publisher-hero-logo
+	{
+		flex-shrink: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: @xf-borderColorHeavy;
+		border: @xf-borderSize solid @xf-borderColor;
+		border-radius: @xf-borderRadiusMedium;
+		padding: @xf-paddingMedium;
+		width: 180px;
+		height: 100px;
+		box-sizing: border-box;
+
+		& when (@xf-styleType = dark)
+		{
+			background: @xf-paletteNeutral2;
+			border-color: @xf-borderColor;
+		}
+
+		:root[data-color-scheme="dark"] &,
+		html[data-color-scheme="dark"] &
+		{
+			background: @xf-paletteNeutral2;
+			border-color: @xf-borderColor;
+		}
+
+		@media (prefers-color-scheme: dark)
+		{
+			:root:not([data-color-scheme="light"]) &,
+			html:not([data-color-scheme="light"]) &
+			{
+				background: @xf-paletteNeutral2;
+				border-color: @xf-borderColor;
+			}
+		}
+
+		@media (max-width: @xf-responsiveMedium)
+		{
+			margin: 0 auto;
+			width: 160px;
+			height: 90px;
+		}
+
+		a
+		{
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 100%;
+			height: 100%;
+		}
+
+		img
+		{
+			width: 100%;
+			height: 100%;
+			max-width: 100%;
+			max-height: 100%;
+			object-fit: contain;
+			display: block;
+		}
+	}
+
+	.cv6-publisher-hero-info
+	{
+		flex-grow: 1;
+		min-width: 0;
+
+		.cv6-publisher-hero-title
+		{
+			margin: 0 0 @xf-paddingSmall 0;
+			font-size: @xf-fontSizeLargest;
+			font-weight: @xf-fontWeightHeavy;
+			color: @xf-majorHeadingTextColor;
+		}
+
+		.cv6-publisher-hero-meta
+		{
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: @xf-paddingMedium;
+
+			@media (max-width: @xf-responsiveMedium)
+			{
+				justify-content: center;
+			}
+
+			.label,
+			.badge
+			{
+				display: inline-flex;
+				align-items: center;
+				gap: 5px;
+			}
+
+			.cv6-publisher-hero-weblink
+			{
+				font-size: @xf-fontSizeSmall;
+				color: @xf-textColorMuted;
+				word-break: break-all;
+
+				&:hover
+				{
+					color: @xf-linkColor;
+					text-decoration: underline;
+				}
+
+				.fa--xf, svg, i
+				{
+					margin-right: 3px;
+				}
+			}
+		}
+	}
+}
+
+.cv6-publisher-description
+{
+	.cv6-detailview
+	{
+		font-size: @xf-fontSizeNormal;
+		line-height: @xf-lineHeightDefault;
+	}
+}
 ]]></template>
   <template type="public" title="cv6_rpg_campaign_link_content" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[<xf:title>{{ phrase('cv6_rpg_link_content_to_campaign') }}: {$campaign.title}</xf:title>
 
@@ -1450,7 +1908,7 @@ a.cv6-rpg-statusAction
 
 <xf:ad position="cv6_rpg_dashboard_below" />
 ]]></template>
-  <template type="public" title="cv6_rpg_genre_macros" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[<xf:macro name="genre_filter_sidenav"
+  <template type="public" title="cv6_rpg_genre_macros" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[<xf:macro name="genre_filter_sidenav"
 	arg-genres="!"
 	arg-route="!"
 	arg-data="{{ null }}"
@@ -1699,7 +2157,7 @@ a.cv6-rpg-statusAction
 	arg-noneLabel="{{ phrase('(none)') }}"
 	arg-checkOption="{{ true }}">
 
-	<xf:if is="(!$checkOption || $xf.options.cv6EnableGenre) && $genres is not empty">
+	<xf:if is="(!$checkOption || $xf.options.cv6RpgEnableGenre) && $genres is not empty">
 		<xf:selectrow name="{$name}" value="{$value}" label="{$label}" explain="{$explain}" hint="{$hint}">
 			<xf:if is="$includeNone">
 				<xf:option value="0">{$noneLabel}</xf:option>
@@ -1770,6 +2228,236 @@ a.cv6-rpg-statusAction
 		</xf:if>
 	</div>
 </xf:macro>
+]]></template>
+  <template type="public" title="cv6_rpg_publisher_detail" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[<xf:title>{$publisher.title} | {{ phrase('cv6_rpg_suite') }}</xf:title>
+<xf:h1>{$publisher.title}</xf:h1>
+
+<xf:breadcrumb href="{{ link('rpg/publisher') }}">{{ phrase('cv6_rpg_publishers') }}</xf:breadcrumb>
+
+<xf:if is="$publisher.url">
+	<xf:pageaction>
+		<xf:button href="{$publisher.url}" target="_blank" rel="noopener" icon="redirect" class="button--link">
+			{{ phrase('cv6_rpg_visit_publisher_website') }}
+		</xf:button>
+	</xf:pageaction>
+</xf:if>
+
+<xf:css src="cv6_rpg.less" />
+
+<xf:macro name="metadata_macros::image_url" arg-imageUrl="{$publisher.logo_url}" arg-twitterCard="summary" />
+
+<div class="block">
+	<div class="block-container">
+		<div class="block-body block-row">
+			<div class="cv6-publisher-hero">
+				<xf:if is="$publisher.logo_url">
+					<div class="cv6-publisher-hero-logo">
+						<xf:if is="$publisher.url">
+							<a href="{$publisher.url}" target="_blank" rel="noopener" title="{$publisher.title}">
+								<img src="{{ base_url($publisher.logo_url) }}" alt="{$publisher.title}" decoding="async" />
+							</a>
+						<xf:else />
+							<img src="{{ base_url($publisher.logo_url) }}" alt="{$publisher.title}" decoding="async" />
+						</xf:if>
+					</div>
+				</xf:if>
+				<div class="cv6-publisher-hero-info">
+					<h2 class="cv6-publisher-hero-title">{$publisher.title}</h2>
+					<div class="cv6-publisher-hero-meta">
+						<xf:if is="$heroBadges is not empty">
+							<xf:foreach loop="$heroBadges" value="$badgeLabel">
+								<span class="label label--accent">{$badgeLabel}</span>
+							</xf:foreach>
+						</xf:if>
+						<xf:if is="$publisher.country_name">
+							<a href="{{ link('rpg/publisher', null, {'country': $publisher.country_code}) }}" class="label label--subtle cv6-publisher-hero-country">
+								<xf:fa icon="fa-map-marker-alt" /> {$publisher.country_name}
+							</a>
+						</xf:if>
+						<xf:if is="$publisher.url">
+							<a href="{$publisher.url}" target="_blank" rel="noopener" class="cv6-publisher-hero-weblink">
+								<xf:fa icon="fa-globe" /> {$publisher.url}
+							</a>
+						</xf:if>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<xf:if is="$publisher.description">
+	<div class="block">
+		<div class="block-container">
+			<h3 class="block-header">{{ phrase('cv6_rpg_about_publisher') }}</h3>
+			<div class="block-body block-row cv6-publisher-description">
+				<div class="cv6-detailview">
+					{{ bb_code($publisher.description, 'cv6_publisher', $publisher) }}
+				</div>
+			</div>
+			<xf:if is="$publisher.canReport()">
+				<div class="block-footer">
+					<a href="{{ link('rpg/publisher/report', $publisher) }}" class="actionBar-action actionBar-action--report"
+						data-xf-click="overlay">{{ phrase('report_verb') }}</a>
+				</div>
+			</xf:if>
+		</div>
+	</div>
+</xf:if>
+
+<xf:foreach loop="$sections" value="$section">
+	<xf:if is="$section.html">
+		{$section.html|raw}
+	</xf:if>
+</xf:foreach>
+]]></template>
+  <template type="public" title="cv6_rpg_publisher_list" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[<xf:title>{{ phrase('cv6_rpg_publishers') }}</xf:title>
+<xf:css src="cv6_rpg.less" />
+
+<xf:pageaction>
+	<xf:if is="$providerFilters is not empty || $countryOptions is not empty">
+		<xf:button class="menuTrigger" data-xf-click="menu" aria-expanded="false" aria-haspopup="true">
+			<xf:fa icon="fa-filter" />
+			<xf:if is="$activeFilterButtonLabel">
+				{$activeFilterButtonLabel}
+			<xf:else />
+				{{ phrase('filters') }}
+			</xf:if>
+		</xf:button>
+		<div class="menu" data-menu="menu" aria-hidden="true">
+			<div class="menu-content">
+				<h4 class="menu-header">{{ phrase('show_only:') }}</h4>
+				<a href="{{ link('rpg/publisher', null, $activeFilters|replace($clearFilterParams)) }}" class="menu-linkRow {{ !$hasActiveFilters ? 'is-selected' : '' }}">
+					{{ phrase('all') }} <span class="u-pullRight u-muted">{$publisherData.alltotal}</span>
+				</a>
+				<xf:if is="$providerFilters is not empty">
+					<xf:foreach loop="$providerFilters" value="$pf">
+						<a href="{{ link('rpg/publisher', null, $activeFilters|replace($pf.filter_key, $pf.is_active ? null : 1)) }}" class="menu-linkRow {{ $pf.is_active ? 'is-selected' : '' }}">
+							{$pf.filter_label} <span class="u-pullRight u-muted">{$pf.total_with_items}</span>
+						</a>
+					</xf:foreach>
+				</xf:if>
+				<xf:if is="$countryOptions is not empty">
+					<hr class="menu-separator" />
+					<xf:foreach loop="$countryOptions" value="$opt">
+						<a href="{{ link('rpg/publisher', null, $activeFilters|replace('country', $countryFilter == $opt.code ? null : $opt.code)) }}" class="menu-linkRow {{ $countryFilter == $opt.code ? 'is-selected' : '' }}">
+							{$opt.name} <span class="u-pullRight u-muted">{$opt.count}</span>
+						</a>
+					</xf:foreach>
+				</xf:if>
+			</div>
+		</div>
+	</xf:if>
+
+	<xf:if is="$activeViewCount > 1">
+		<div class="buttonGroup">
+			<xf:if is="$activeViews.grid">
+				<xf:button href="{{ link('rpg/publisher', null, $activeFilters|replace('view', $defaultView == 'grid' ? null : 'grid')) }}" fa="fa-th" class="{{ $viewMode == 'grid' ? 'button--primary' : '' }}">{{ phrase('cv6_rpg_publisher_view_cards') }}</xf:button>
+			</xf:if>
+			<xf:if is="$activeViews.list">
+				<xf:button href="{{ link('rpg/publisher', null, $activeFilters|replace('view', $defaultView == 'list' ? null : 'list')) }}" fa="fa-list" class="{{ $viewMode == 'list' ? 'button--primary' : '' }}">{{ phrase('cv6_rpg_publisher_view_list') }}</xf:button>
+			</xf:if>
+		</div>
+	</xf:if>
+</xf:pageaction>
+
+<xf:if is="$publisherData.flat is empty">
+	<div class="blockMessage">
+		<xf:if is="$hasActiveFilters">
+			{{ phrase('cv6_rpg_no_publishers_match_filters') }}
+		<xf:else />
+			{{ phrase('cv6_rpg_no_publishers_have_been_added_yet') }}
+		</xf:if>
+	</div>
+<xf:elseif is="$viewMode == 'list'" />
+	<div class="block">
+		<div class="block-container">
+			<div class="block-body block-row cv6-publisher--list">
+				<xf:foreach loop="$publisherData.publisher" key="$char" value="$list">
+					<div class="cv6-publisher--char">
+						<span class="cv6-mainchar">{$char}</span>
+						<ul>
+							<xf:foreach loop="$list" value="$publisher">
+								<li class="cv6-publisher-list-item">
+									<div class="cv6-publisher-list-main">
+										<a href="{{ link('rpg/publisher', $publisher) }}" class="cv6-publisher-list-link">
+											<span class="cv6-publisher-logoTile cv6-publisher-logoTile--mini">
+												<xf:if is="$publisher.logo_url">
+													<img src="{{ base_url($publisher.logo_url) }}" alt="" loading="lazy" decoding="async" />
+												<xf:else />
+													<xf:fa icon="fa-book-open" class="cv6-publisher-logoTile__placeholder" />
+												</xf:if>
+											</span>
+											<span class="cv6-publisher-list-name">{$publisher.title}</span>
+										</a>
+										<xf:if is="$publisher.country_code">
+											<span class="label label--subtle cv6-publisher-country-code" title="{$publisher.country_name}">{$publisher.country_code}</span>
+										</xf:if>
+									</div>
+									<xf:set var="$pubBadges" value="{$providerBadgesByPublisher.{$publisher.publisher_id}}" />
+									<xf:if is="$pubBadges is not empty">
+										<span class="cv6-publisher-list-counts">
+											<xf:foreach loop="$pubBadges" value="$badge">
+												<span class="label label--accent cv6-publisher-list-count" title="{$badge.title}">{$badge.count}</span>
+											</xf:foreach>
+										</span>
+									</xf:if>
+								</li>
+							</xf:foreach>
+						</ul>
+					</div>
+				</xf:foreach>
+			</div>
+
+			<div class="block-footer">
+				<span class="block-footer-counter">{{ phrase('cv6_rpg_showing_x_publishers', {'total': $publisherData.totalpublisher}) }}</span>
+			</div>
+		</div>
+	</div>
+<xf:else />
+	<div class="cv6-publisher-grid">
+		<xf:foreach loop="$publisherData.flat" value="$publisher">
+			<xf:set var="$pubBadges" value="{$providerBadgesByPublisher.{$publisher.publisher_id}}" />
+			<a href="{{ link('rpg/publisher', $publisher) }}" class="cv6-publisher-card block-container">
+				<div class="cv6-publisher-logoTile cv6-publisher-logoTile--card">
+					<xf:if is="$publisher.logo_url">
+						<img src="{{ base_url($publisher.logo_url) }}" alt="{$publisher.title}" loading="lazy" decoding="async" />
+					<xf:else />
+						<xf:fa icon="fa-book-open" class="cv6-publisher-logoTile__placeholder" />
+					</xf:if>
+				</div>
+				<div class="cv6-publisher-card__body">
+					<div class="cv6-publisher-card__head">
+						<span class="cv6-publisher-card__title">{$publisher.title}</span>
+					</div>
+					<xf:if is="$publisher.country_name || $pubBadges is not empty">
+						<div class="cv6-publisher-card__badges">
+							<xf:if is="$publisher.country_name">
+								<span class="label label--subtle">{$publisher.country_name}</span>
+							</xf:if>
+							<xf:if is="$pubBadges is not empty">
+								<xf:foreach loop="$pubBadges" value="$badge">
+									<span class="label label--accent">{$badge.label}</span>
+								</xf:foreach>
+							</xf:if>
+						</div>
+					</xf:if>
+					<xf:if is="$publisher.description">
+						<div class="cv6-publisher-card__snippet">
+							{{ snippet($publisher.description, 120, {'stripQuote': true, 'stripBbCode': true, 'stripHtml': true}) }}
+						</div>
+					</xf:if>
+				</div>
+			</a>
+		</xf:foreach>
+	</div>
+
+	<div class="block-outer block-outer--after">
+		<div class="block-outer-main">
+			<span class="u-muted">{{ phrase('cv6_rpg_showing_x_publishers', {'total': $publisherData.totalpublisher}) }}</span>
+		</div>
+	</div>
+</xf:if>
 ]]></template>
   <template type="public" title="cv6_rpg_thread_companion" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[<xf:macro name="companion_bar"
 	arg-campaign="!"
@@ -1885,5 +2573,50 @@ a.cv6-rpg-statusAction
 		arg-showAll="{$showAll}"
 		arg-showBlock="{{ true }}" />
 </div>
+]]></template>
+  <template type="public" title="report_content_cv6_publisher" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[<div class="block-row block-row--separated">
+	<div>
+		<dl class="pairs pairs--inline">
+			<dt>{{ phrase('cv6_rpg_publisher') }}</dt>
+			<dd><a href="{{ link('rpg/publisher', $report.content_info.publisher) }}">{$report.content_info.publisher.title}</a></dd>
+		</dl>
+	</div>
+</div>
+]]></template>
+  <template type="public" title="search_result_cv6_publisher" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[<xf:css src="structured_list.less" />
+
+<li class="block-row block-row--separated">
+	<div class="contentRow">
+		<div class="contentRow-figure">
+			<xf:if is="$publisher.logo_url">
+				<img src="{{ base_url($publisher.logo_url) }}" alt="{$publisher.title}" width="48" height="48" loading="lazy" decoding="async" />
+			<xf:else />
+				&nbsp;
+			</xf:if>
+		</div>
+
+		<div class="contentRow-main">
+			<h3 class="contentRow-title">
+				<a href="{{ link('rpg/publisher', $publisher) }}">{{ highlight($publisher.title, $options.term) }}</a>
+			</h3>
+
+			<div class="contentRow-snippet">
+				{{ snippet($publisher.description, 300, {'term': $options.term, 'stripQuote': true}) }}
+			</div>
+
+			<div class="contentRow-minor contentRow-minor--hideLinks">
+				<ul class="listInline listInline--bullet">
+					<li>{{ phrase('cv6_rpg_publisher') }}</li>
+					<xf:if is="$publisher.country_name">
+						<li>{$publisher.country_name}</li>
+					</xf:if>
+					<xf:if is="$publisher.url">
+						<li><a href="{$publisher.url}" target="_blank" rel="noopener">{{ phrase('cv6_rpg_visit_publisher_website') }}</a></li>
+					</xf:if>
+				</ul>
+			</div>
+		</div>
+	</div>
+</li>
 ]]></template>
 </templates>

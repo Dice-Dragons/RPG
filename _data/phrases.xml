@@ -20,6 +20,7 @@
   <phrase title="cv6_ce_genre_title_7" version_id="1020031" version_string="1.2.0 Beta 1"><![CDATA[Post Apocalypse]]></phrase>
   <phrase title="cv6_ce_genre_title_8" version_id="1020031" version_string="1.2.0 Beta 1"><![CDATA[Horror
 ]]></phrase>
+  <phrase title="cv6_rpg_about_publisher" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[About publisher]]></phrase>
   <phrase title="cv6_rpg_active_settings" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Active RPG Settings]]></phrase>
   <phrase title="cv6_rpg_add_publisher" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Add publisher]]></phrase>
   <phrase title="cv6_rpg_addon_desc_battlemaps" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Procedural dungeon & building generator, interactive viewer, and map gallery.]]></phrase>
@@ -32,6 +33,7 @@
   <phrase title="cv6_rpg_addon_desc_iconsgame" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Over 4,000 tabletop RPG icons from Game-Icons.net for genres, skills, and dice.]]></phrase>
   <phrase title="cv6_rpg_addon_desc_prefix" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Styled badges and prefix management for RPG setting editions.]]></phrase>
   <phrase title="cv6_rpg_addon_desc_rpg" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Central genres, publishers, campaign content bridge, and RPG dashboard.]]></phrase>
+  <phrase title="cv6_rpg_addon_desc_sceneboard" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[Real-time RPG image, handout, and ambience audio dispatcher with GM console, media library, and guest lobby.]]></phrase>
   <phrase title="cv6_rpg_addon_desc_timeline" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Interactive timelines and chronicles for RPG campaigns and worlds.]]></phrase>
   <phrase title="cv6_rpg_addon_group_foundation" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Foundation & core infrastructure]]></phrase>
   <phrase title="cv6_rpg_addon_group_modules" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[RPG Suite modules]]></phrase>
@@ -103,12 +105,14 @@
   <phrase title="cv6_rpg_no_genre_property" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[No style property]]></phrase>
   <phrase title="cv6_rpg_no_handouts_linked" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[No Handouts have been linked to this campaign yet.]]></phrase>
   <phrase title="cv6_rpg_no_publishers_have_been_added_yet" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[No publishers have been added yet.]]></phrase>
+  <phrase title="cv6_rpg_no_publishers_match_filters" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[No publishers match the selected filters.]]></phrase>
   <phrase title="cv6_rpg_not_installed" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Not installed]]></phrase>
   <phrase title="cv6_rpg_open_frontend_dashboard" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Open frontend dashboard]]></phrase>
   <phrase title="cv6_rpg_player" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Player]]></phrase>
   <phrase title="cv6_rpg_please_confirm_that_you_want_to_delete_genre" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Please confirm that you want to delete the following genre:]]></phrase>
   <phrase title="cv6_rpg_please_confirm_that_you_want_to_delete_publisher" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Please confirm that you want to delete the following publisher:]]></phrase>
   <phrase title="cv6_rpg_please_confirm_that_you_want_to_rebuild_genre_properties" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Please confirm that you want to sync and rebuild the genre style properties.<br />This will link existing style properties to matching genres and create missing properties if needed.]]></phrase>
+  <phrase title="cv6_rpg_please_enter_valid_country_code" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[Please select a valid country.]]></phrase>
   <phrase title="cv6_rpg_please_enter_valid_cssclass" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Please enter a valid CSS class suffix using only alphanumeric characters and underscores.]]></phrase>
   <phrase title="cv6_rpg_please_enter_valid_description" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Please enter a valid description.]]></phrase>
   <phrase title="cv6_rpg_please_select_at_least_one_publisher_to_export" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Please select at least one publisher to export.]]></phrase>
@@ -120,13 +124,21 @@
   <phrase title="cv6_rpg_publisher" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Publisher]]></phrase>
   <phrase title="cv6_rpg_publisher_active_hint" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Only active publishers are displayed in public lists and details.]]></phrase>
   <phrase title="cv6_rpg_publisher_cannot_delete_only_publisher_in_use" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[This publisher cannot be deleted because it is the only publisher in use.]]></phrase>
+  <phrase title="cv6_rpg_publisher_country" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[Country]]></phrase>
+  <phrase title="cv6_rpg_publisher_country_explain" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[Optional country of the publisher's headquarters (ISO-3166-1 alpha-2).]]></phrase>
   <phrase title="cv6_rpg_publisher_image_explain" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Upload a logo for this publisher (ideally with a transparent background).]]></phrase>
   <phrase title="cv6_rpg_publisher_import_file_explain" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Select a JSON or ZIP (with images) export file containing publisher definitions to import.]]></phrase>
   <phrase title="cv6_rpg_publisher_in_use_with_x_settings" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[This publisher is currently assigned to {count} setting(s).]]></phrase>
+  <phrase title="cv6_rpg_publisher_inactive" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[The publisher directory is currently disabled.]]></phrase>
   <phrase title="cv6_rpg_publisher_license_notice" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Publisher license & community notice]]></phrase>
   <phrase title="cv6_rpg_publisher_license_notice_explain" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Optional publisher-specific copyright statement, community use policy, or trademark disclaimer (e.g. Paizo Community Use Policy).]]></phrase>
+  <phrase title="cv6_rpg_publisher_logo_missing" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[No logo uploaded]]></phrase>
+  <phrase title="cv6_rpg_publisher_logo_uploaded" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[Logo uploaded]]></phrase>
+  <phrase title="cv6_rpg_publisher_no_logo" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[No logo]]></phrase>
   <phrase title="cv6_rpg_publisher_title" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Publisher name]]></phrase>
   <phrase title="cv6_rpg_publisher_title_explain" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[The name of the RPG publisher.]]></phrase>
+  <phrase title="cv6_rpg_publisher_view_cards" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[Cards]]></phrase>
+  <phrase title="cv6_rpg_publisher_view_list" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[Index view]]></phrase>
   <phrase title="cv6_rpg_publisher_x" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Publisher {title}]]></phrase>
   <phrase title="cv6_rpg_publishers" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Publishers]]></phrase>
   <phrase title="cv6_rpg_publishers_imported_successfully" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[{count} publisher(s) were imported successfully.]]></phrase>
@@ -135,6 +147,7 @@
   <phrase title="cv6_rpg_rebuild_genre_counters" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Rebuild RPG genre counters]]></phrase>
   <phrase title="cv6_rpg_rebuild_genre_properties" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Rebuild style properties]]></phrase>
   <phrase title="cv6_rpg_rebuild_genre_properties_title" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Sync & rebuild genre style properties]]></phrase>
+  <phrase title="cv6_rpg_requested_publisher_not_found" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[The requested publisher could not be found.]]></phrase>
   <phrase title="cv6_rpg_resource_page" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Resource page]]></phrase>
   <phrase title="cv6_rpg_roll_as_character" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Roll as character]]></phrase>
   <phrase title="cv6_rpg_roll_x" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Roll {field}]]></phrase>
@@ -142,6 +155,7 @@
   <phrase title="cv6_rpg_select_publishers_to_import" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Select publishers to import]]></phrase>
   <phrase title="cv6_rpg_setting_count" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Settings]]></phrase>
   <phrase title="cv6_rpg_settings" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Settings]]></phrase>
+  <phrase title="cv6_rpg_showing_x_publishers" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[Showing {total} publishers]]></phrase>
   <phrase title="cv6_rpg_slug_must_be_unique" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[URL slug must be unique.]]></phrase>
   <phrase title="cv6_rpg_sort_genres" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Sort genres]]></phrase>
   <phrase title="cv6_rpg_sort_manual" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Sort manually]]></phrase>
@@ -164,15 +178,25 @@
   <phrase title="cv6_rpg_visibility_gm_only_explain" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Only the Game Master can see this item in the campaign.]]></phrase>
   <phrase title="cv6_rpg_visibility_players" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Visible to party members]]></phrase>
   <phrase title="cv6_rpg_visibility_players_explain" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[All campaign members can view and access this item.]]></phrase>
+  <phrase title="cv6_rpg_visit_publisher_website" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[Visit website]]></phrase>
   <phrase title="cv6_rpg_wireset_count" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Wiresets]]></phrase>
   <phrase title="cv6_rpg_your_recent_rolls" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Your recent dice rolls]]></phrase>
   <phrase title="nav.cv6Rpg" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[RPG Suite]]></phrase>
+  <phrase title="nav.cv6RpgPublishers" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[Publishers]]></phrase>
   <phrase title="option.cv6RpgDefaultCampaignWiresets" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Default campaign forum wiresets]]></phrase>
+  <phrase title="option.cv6RpgEnableGenre" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[Enable genres]]></phrase>
+  <phrase title="option.cv6RpgEnablePublisher" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[Enable publishers directory]]></phrase>
   <phrase title="option.cv6RpgEnableThreadCompanion" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Enable In-Thread RPG Companion Bar]]></phrase>
+  <phrase title="option.cv6RpgPublisherViews" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[Publisher directory views]]></phrase>
   <phrase title="option_explain.cv6RpgDefaultCampaignWiresets" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Select additional Wiresets that are automatically enabled alongside the Setting's primary wireset when a new Campaign Forum is created.]]></phrase>
+  <phrase title="option_explain.cv6RpgEnableGenre" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[Enable this option to use genres for display and filtering across the RPG Suite.<br />Genres can still be used to style character sheets when disabled.]]></phrase>
+  <phrase title="option_explain.cv6RpgEnablePublisher" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[Enables the public RPG Suite publisher directory and detail pages at /rpg/publisher/.]]></phrase>
   <phrase title="option_explain.cv6RpgEnableThreadCompanion" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Displays a collapsible quick-access RPG Companion bar in Campaign Forum threads for characters, skill rolls, battlemaps, and handouts.]]></phrase>
+  <phrase title="option_explain.cv6RpgPublisherViews" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[Choose which views are available in the public publisher directory and which view is used by default.]]></phrase>
   <phrase title="option_group.cv6Rpg" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[[DD] RPG Suite]]></phrase>
   <phrase title="option_group_description.cv6Rpg" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Settings and integration options for the [DD] RPG Suite.]]></phrase>
+  <phrase title="permission.cv6Rpg_viewPublisher" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[View publishers]]></phrase>
+  <phrase title="permission_interface.cv6RpgPermissions" version_id="1000033" version_string="1.0.0 Beta 3"><![CDATA[RPG Suite permissions]]></phrase>
   <phrase title="style_prop.cv6Genre_cyberpunk" version_id="1020011" version_string="1.2.0 Alpha 1"><![CDATA[Genre Layout for: Cyberpunk]]></phrase>
   <phrase title="style_prop.cv6Genre_default" version_id="1020031" version_string="1.2.0 Beta 1"><![CDATA[Genre Layout for: Generic]]></phrase>
   <phrase title="style_prop.cv6Genre_fantasy" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Layout for genre <em>Fantasy</em>]]></phrase>

@@ -1,2 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<code_events/>
+<code_events>
+  <event event_id="cv6_rpg_publisher_detail_sections"><![CDATA[<p>Allows add-ons to register content sections and hero meta badges for the public RPG Suite publisher detail page.</p>
+<p>Callback signature: <code>array &amp;$sections, \cv6\RPG\Entity\Publisher $publisher, \cv6\RPG\Pub\Controller\PublisherController $controller</code></p>]]></event>
+  <event event_id="cv6_rpg_publisher_list_providers"><![CDATA[<p>Allows add-ons to register item counts, filter toggles, and badge labels for the public RPG Suite publisher directory.</p>
+<p>Callback signature: <code>array &amp;$providers, array $publishers, \cv6\RPG\Pub\Controller\PublisherController $controller</code></p>]]></event>
+</code_events>

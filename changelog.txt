@@ -1,3 +1,13 @@
+1.0.0 Release Candidate 1 (2026-12-31)
+======================================
+* Added public RPG Suite publisher directory and detail pages at /rpg/publisher/ (Cards & Index view, Report, Search, Sitemap, AdminSearch, and EntityChooser) migrated from [DD] Character Database.
+* Added extension code events cv6_rpg_publisher_list_providers and cv6_rpg_publisher_detail_sections for modular publisher filters, badges, and detail sections.
+* Added optional ISO-3166-1 alpha-2 country_code field on publishers with localized display names via cv6\RPG\Data\Country, ACP dropdown/label, Export/Import support, and colored logo status icons in the ACP publisher list.
+* Added dedicated cv6Rpg / viewPublisher permission (with default grant for Administrative group and legacy cv6ManagePublisher to cv6ManageRpg migration in Setup.php).
+* Added options cv6RpgEnableGenre (migrated from [DD] Character Database), cv6RpgEnablePublisher, and cv6RpgPublisherViews, plus public navigation entry cv6RpgPublishers.
+* Added [DD] Scene Board (cv6/SceneBoard) to the AdminCP RPG Suite Ecosystem & Add-on Overview.
+* Raised required [DD] - Core Library dependency to 1.8.0+.
+
 1.0.0 Beta 3 (2026-11-15)
 =========================
 * Redesigned the AdminCP RPG Suite Ecosystem & Add-on Overview (admin.php?rpg/manager) with dedicated Installed and Available version columns, concise RC version abbreviations, icon-only Resource links, unified status badges, and a last update check timestamp footer.

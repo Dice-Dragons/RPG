@@ -1,2 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<content_type_fields/>
+<content_type_fields>
+  <field content_type="cv6_publisher" field_name="admin_search_class">cv6\RPG\AdminSearch\Publisher</field>
+  <field content_type="cv6_publisher" field_name="cv6_entity_chooser">cv6\RPG\EntityChooser\Publisher</field>
+  <field content_type="cv6_publisher" field_name="entity">cv6\RPG:Publisher</field>
+  <field content_type="cv6_publisher" field_name="phrase">cv6_rpg_publisher</field>
+  <field content_type="cv6_publisher" field_name="phrase_plural">cv6_rpg_publishers</field>
+  <field content_type="cv6_publisher" field_name="report_handler_class">cv6\RPG\Report\Publisher</field>
+  <field content_type="cv6_publisher" field_name="search_handler_class">cv6\RPG\Search\Data\Publisher</field>
+  <field content_type="cv6_publisher" field_name="sitemap_handler_class">cv6\RPG\Sitemap\Publisher</field>
+</content_type_fields>
