@@ -19,6 +19,7 @@
   <phrase title="cv6_ce_genre_title_6" addon_id="cv6/RPG" version_id="1020011" version_string="1.2.0 Alpha 1"><![CDATA[Science-Fiction]]></phrase>
   <phrase title="cv6_ce_genre_title_7" addon_id="cv6/RPG" version_id="1020031" version_string="1.2.0 Beta 1"><![CDATA[Postapokalypse]]></phrase>
   <phrase title="cv6_ce_genre_title_8" addon_id="cv6/RPG" version_id="1020031" version_string="1.2.0 Beta 1"><![CDATA[Horror]]></phrase>
+  <phrase title="cv6_rpg_about_publisher" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Über den Verlag]]></phrase>
   <phrase title="cv6_rpg_active_settings" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Aktive RPG-Settings]]></phrase>
   <phrase title="cv6_rpg_add_publisher" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Verlag hinzufügen]]></phrase>
   <phrase title="cv6_rpg_addon_desc_battlemaps" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Prozeduraler Dungeon- & Gebäudegenerator, interaktiver Viewer und Kartengalerie.]]></phrase>
@@ -31,6 +32,7 @@
   <phrase title="cv6_rpg_addon_desc_iconsgame" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Über 4.000 Tabletop-RPG-Icons von Game-Icons.net für Genres, Fertigkeiten und Würfel.]]></phrase>
   <phrase title="cv6_rpg_addon_desc_prefix" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Gestaltete Badges und Präfix-Verwaltung für RPG-Setting-Editionen.]]></phrase>
   <phrase title="cv6_rpg_addon_desc_rpg" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Zentrale Genres, Verlage, Kampagnen-Inhaltsbrücke und RPG-Dashboard.]]></phrase>
+  <phrase title="cv6_rpg_addon_desc_sceneboard" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Echtzeit-Bilder-, Handout- und Ambiente-Audio-Dispatcher mit SL-Konsole, Medienbibliothek und Gäste-Lobby.]]></phrase>
   <phrase title="cv6_rpg_addon_desc_timeline" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Interaktive Zeitlinien und Chroniken für RPG-Kampagnen und Welten.]]></phrase>
   <phrase title="cv6_rpg_addon_group_foundation" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Fundament & Kern-Infrastruktur]]></phrase>
   <phrase title="cv6_rpg_addon_group_modules" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[RPG Suite Module]]></phrase>
@@ -102,12 +104,14 @@
   <phrase title="cv6_rpg_no_genre_property" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Keine Style-Property]]></phrase>
   <phrase title="cv6_rpg_no_handouts_linked" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Dieser Kampagne wurden noch keine Handouts zugewiesen.]]></phrase>
   <phrase title="cv6_rpg_no_publishers_have_been_added_yet" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Es wurden noch keine Verlage hinzugefügt.]]></phrase>
+  <phrase title="cv6_rpg_no_publishers_match_filters" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Keine Verlage entsprechen den ausgewählten Filtern.]]></phrase>
   <phrase title="cv6_rpg_not_installed" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Nicht installiert]]></phrase>
   <phrase title="cv6_rpg_open_frontend_dashboard" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Frontend-Dashboard öffnen]]></phrase>
   <phrase title="cv6_rpg_player" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Spieler]]></phrase>
   <phrase title="cv6_rpg_please_confirm_that_you_want_to_delete_genre" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Bitte bestätige, dass du das folgende Genre löschen möchtest:]]></phrase>
   <phrase title="cv6_rpg_please_confirm_that_you_want_to_delete_publisher" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Bitte bestätige, dass du den folgenden Verlag löschen möchtest:]]></phrase>
   <phrase title="cv6_rpg_please_confirm_that_you_want_to_rebuild_genre_properties" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Bitte bestätige, dass du die Genre-Style-Properties synchronisieren und neu aufbauen möchtest.<br />Dadurch werden bestehende Style-Properties mit passenden Genres verknüpft und fehlende Properties bei Bedarf neu angelegt.]]></phrase>
+  <phrase title="cv6_rpg_please_enter_valid_country_code" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Bitte wähle ein gültiges Land aus.]]></phrase>
   <phrase title="cv6_rpg_please_enter_valid_cssclass" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Bitte gib ein gültiges CSS-Klassen-Suffix aus alphanumerischen Zeichen und Unterstrichen ein.]]></phrase>
   <phrase title="cv6_rpg_please_enter_valid_description" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Bitte gib eine gültige Beschreibung ein.]]></phrase>
   <phrase title="cv6_rpg_please_select_at_least_one_publisher_to_export" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Bitte wähle mindestens einen Verlag für den Export aus.]]></phrase>
@@ -119,13 +123,21 @@
   <phrase title="cv6_rpg_publisher" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Verlag]]></phrase>
   <phrase title="cv6_rpg_publisher_active_hint" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Nur aktive Verlage werden in öffentlichen Listen und Detailansichten angezeigt.]]></phrase>
   <phrase title="cv6_rpg_publisher_cannot_delete_only_publisher_in_use" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Dieser Verlag kann nicht gelöscht werden, da er der einzige verwendete Verlag ist.]]></phrase>
+  <phrase title="cv6_rpg_publisher_country" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Land]]></phrase>
+  <phrase title="cv6_rpg_publisher_country_explain" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Optionales Land des Verlagssitzes (ISO-3166-1 alpha-2).]]></phrase>
   <phrase title="cv6_rpg_publisher_image_explain" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Lade ein Logo für diesen Verlag hoch (idealerweise mit transparentem Hintergrund).]]></phrase>
   <phrase title="cv6_rpg_publisher_import_file_explain" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Wähle eine JSON- oder ZIP-Exportdatei (inkl. Bildern) mit Verlagsdefinitionen für den Import aus.]]></phrase>
   <phrase title="cv6_rpg_publisher_in_use_with_x_settings" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Dieser Verlag ist aktuell {count} Setting(s) zugewiesen.]]></phrase>
+  <phrase title="cv6_rpg_publisher_inactive" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Das Verlagsverzeichnis ist derzeit deaktiviert.]]></phrase>
   <phrase title="cv6_rpg_publisher_license_notice" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Lizenz- & Community-Hinweis des Verlags]]></phrase>
   <phrase title="cv6_rpg_publisher_license_notice_explain" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Optionaler verlagsspezifischer Urheberrechtshinweis, Community-Use-Richtlinie oder Markenrechts-Disclaimer (z. B. Paizo Community Use Policy).]]></phrase>
+  <phrase title="cv6_rpg_publisher_logo_missing" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Kein Logo hochgeladen]]></phrase>
+  <phrase title="cv6_rpg_publisher_logo_uploaded" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Logo hochgeladen]]></phrase>
+  <phrase title="cv6_rpg_publisher_no_logo" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Kein Logo]]></phrase>
   <phrase title="cv6_rpg_publisher_title" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Verlagsname]]></phrase>
   <phrase title="cv6_rpg_publisher_title_explain" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Der Name des RPG-Verlags.]]></phrase>
+  <phrase title="cv6_rpg_publisher_view_cards" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Karten]]></phrase>
+  <phrase title="cv6_rpg_publisher_view_list" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Index-Ansicht]]></phrase>
   <phrase title="cv6_rpg_publisher_x" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Verlag {title}]]></phrase>
   <phrase title="cv6_rpg_publishers" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Verlage]]></phrase>
   <phrase title="cv6_rpg_publishers_imported_successfully" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[{count} Verlag/Verlage wurden erfolgreich importiert.]]></phrase>
@@ -134,6 +146,7 @@
   <phrase title="cv6_rpg_rebuild_genre_counters" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[RPG-Genre-Zähler neu aufbauen]]></phrase>
   <phrase title="cv6_rpg_rebuild_genre_properties" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Style-Properties neu aufbauen]]></phrase>
   <phrase title="cv6_rpg_rebuild_genre_properties_title" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Genre-Style-Properties synchronisieren & neu aufbauen]]></phrase>
+  <phrase title="cv6_rpg_requested_publisher_not_found" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Der angeforderte Verlag wurde nicht gefunden.]]></phrase>
   <phrase title="cv6_rpg_resource_page" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Ressourcen-Seite]]></phrase>
   <phrase title="cv6_rpg_roll_as_character" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Als Charakter würfeln]]></phrase>
   <phrase title="cv6_rpg_roll_x" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[{field} würfeln]]></phrase>
@@ -141,6 +154,7 @@
   <phrase title="cv6_rpg_select_publishers_to_import" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Zu importierende Verlage auswählen]]></phrase>
   <phrase title="cv6_rpg_setting_count" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Settings]]></phrase>
   <phrase title="cv6_rpg_settings" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Settings]]></phrase>
+  <phrase title="cv6_rpg_showing_x_publishers" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[{total} Verlage angezeigt]]></phrase>
   <phrase title="cv6_rpg_slug_must_be_unique" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Der URL-Slug muss eindeutig sein.]]></phrase>
   <phrase title="cv6_rpg_sort_genres" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Genres sortieren]]></phrase>
   <phrase title="cv6_rpg_sort_manual" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Manuell sortieren]]></phrase>
@@ -163,15 +177,25 @@
   <phrase title="cv6_rpg_visibility_gm_only_explain" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Nur die Spielleitung kann diesen Eintrag in der Kampagne sehen.]]></phrase>
   <phrase title="cv6_rpg_visibility_players" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Sichtbar für Gruppenmitglieder]]></phrase>
   <phrase title="cv6_rpg_visibility_players_explain" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Alle Kampagnenmitglieder können diesen Eintrag sehen und öffnen.]]></phrase>
+  <phrase title="cv6_rpg_visit_publisher_website" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Website besuchen]]></phrase>
   <phrase title="cv6_rpg_wireset_count" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Wiresets]]></phrase>
   <phrase title="cv6_rpg_your_recent_rolls" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Deine letzten Würfelwürfe]]></phrase>
   <phrase title="nav.cv6Rpg" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[RPG Suite]]></phrase>
+  <phrase title="nav.cv6RpgPublishers" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Verlage]]></phrase>
   <phrase title="option.cv6RpgDefaultCampaignWiresets" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Standard-Wiresets für Kampagnenforen]]></phrase>
+  <phrase title="option.cv6RpgEnableGenre" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Genres aktivieren]]></phrase>
+  <phrase title="option.cv6RpgEnablePublisher" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Verlagsverzeichnis aktivieren]]></phrase>
   <phrase title="option.cv6RpgEnableThreadCompanion" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[In-Thread RPG-Begleiterleiste aktivieren]]></phrase>
+  <phrase title="option.cv6RpgPublisherViews" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Ansichten des Verlagsverzeichnisses]]></phrase>
   <phrase title="option_explain.cv6RpgDefaultCampaignWiresets" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Wähle zusätzliche Wiresets aus, die beim Erstellen eines neuen Kampagnenforums automatisch neben dem primären Wireset des Settings aktiviert werden.]]></phrase>
+  <phrase title="option_explain.cv6RpgEnableGenre" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Aktiviere diese Option, um Genres zur Anzeige und Filterung in der gesamten RPG Suite zu verwenden.<br />Wenn deaktiviert, können Genres weiterhin zur Gestaltung von Charakterbögen genutzt werden.]]></phrase>
+  <phrase title="option_explain.cv6RpgEnablePublisher" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Aktiviert das öffentliche Verlagsverzeichnis und die Detailseiten der RPG Suite unter /rpg/publisher/.]]></phrase>
   <phrase title="option_explain.cv6RpgEnableThreadCompanion" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Zeigt in Themen von Kampagnenforen eine einklappbare RPG-Begleiterleiste für Schnellzugriff auf Charaktere, Fertigkeitswürfe, BattleMaps und Handouts an.]]></phrase>
+  <phrase title="option_explain.cv6RpgPublisherViews" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Wähle aus, welche Ansichten im öffentlichen Verlagsverzeichnis verfügbar sind und welche als Standard verwendet wird.]]></phrase>
   <phrase title="option_group.cv6Rpg" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[[DD] RPG Suite]]></phrase>
   <phrase title="option_group_description.cv6Rpg" addon_id="cv6/RPG" version_id="1000031" version_string="1.0.0 Beta 1"><![CDATA[Einstellungen und Integrationsoptionen für die [DD] RPG Suite.]]></phrase>
+  <phrase title="permission.cv6Rpg_viewPublisher" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Verlage ansehen]]></phrase>
+  <phrase title="permission_interface.cv6RpgPermissions" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[RPG Suite Berechtigungen]]></phrase>
   <phrase title="style_prop.cv6Genre_cyberpunk" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Layout für Genre <em>Cyberpunk</em>]]></phrase>
   <phrase title="style_prop.cv6Genre_default" addon_id="cv6/RPG" version_id="1010070" version_string="1.1.0"><![CDATA[Genre-Layout für: Standard-Genre]]></phrase>
   <phrase title="style_prop.cv6Genre_fantasy" addon_id="cv6/RPG" version_id="1000051" version_string="1.0.0 Release Candidate 1"><![CDATA[Layout für Genre <em>Fantasy</em>]]></phrase>
